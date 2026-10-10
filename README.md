@@ -2,7 +2,7 @@
 
 Multi-tenant daily diary and work journal. Next.js 15 (App Router, Server Actions), TiDB Cloud Serverless
 via Drizzle, Auth.js v5 (Google + email/password), Gemini summaries through the Vercel AI SDK, HSL theming
-and GSAP motion.
+and GSAP motion.(Testing)
 
 ## Setup
 
