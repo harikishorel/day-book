@@ -1,0 +1,186 @@
+@import 'tailwindcss';
+
+/*
+ * Theme tokens are bare HSL triplets so Tailwind can compose alpha on top
+ * (bg-primary/10). Switch themes by setting <html data-theme="...">.
+ * Colour is used for fills, edges and rings; running text stays on --foreground
+ * so every theme, including amber, keeps readable contrast.
+ */
+:root,
+[data-theme='indigo'] {
+  --background: 232 33% 97%;
+  --foreground: 234 38% 11%;
+  --primary: 239 58% 46%;
+  --primary-foreground: 0 0% 100%;
+  --card: 0 0% 100%;
+  --border: 232 22% 88%;
+  --muted: 232 28% 94%;
+  --muted-foreground: 234 14% 40%;
+  --ring: 239 58% 46%;
+  --destructive: 0 70% 42%;
+}
+
+[data-theme='emerald'] {
+  --background: 150 22% 97%;
+  --foreground: 162 34% 9%;
+  --primary: 160 78% 26%;
+  --primary-foreground: 0 0% 100%;
+  --card: 0 0% 100%;
+  --border: 150 16% 86%;
+  --muted: 150 18% 93%;
+  --muted-foreground: 160 12% 36%;
+  --ring: 160 78% 26%;
+  --destructive: 0 70% 42%;
+}
+
+[data-theme='amber'] {
+  --background: 44 32% 96%;
+  --foreground: 28 45% 8%;
+  --primary: 38 96% 54%;
+  --primary-foreground: 28 55% 8%;
+  --card: 44 40% 99%;
+  --border: 40 24% 84%;
+  --muted: 42 28% 92%;
+  --muted-foreground: 30 14% 34%;
+  --ring: 32 92% 36%;
+  --destructive: 0 70% 42%;
+}
+
+[data-theme='zinc'] {
+  --background: 240 5% 97%;
+  --foreground: 240 10% 5%;
+  --primary: 240 6% 14%;
+  --primary-foreground: 0 0% 98%;
+  --card: 0 0% 100%;
+  --border: 240 6% 88%;
+  --muted: 240 5% 94%;
+  --muted-foreground: 240 4% 38%;
+  --ring: 240 6% 14%;
+  --destructive: 0 70% 42%;
+}
+
+/* "inline" keeps var(--x) live, so an element with its own data-theme (the swatches) resolves its own palette. */
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-card: hsl(var(--card));
+  --color-border: hsl(var(--border));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-ring: hsl(var(--ring));
+  --color-destructive: hsl(var(--destructive));
+
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-literata), Georgia, 'Times New Roman', serif;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.22);
+  }
+}
+
+/* Rendered Markdown (diary entries and AI summaries). Serif for reading. */
+.entry-prose {
+  font-family: var(--font-literata), Georgia, 'Times New Roman', serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
+.entry-prose[data-size='sm'] {
+  font-size: 0.975rem;
+  line-height: 1.6;
+}
+.entry-prose > * + * {
+  margin-top: 0.8em;
+}
+.entry-prose h1,
+.entry-prose h2,
+.entry-prose h3,
+.entry-prose h4 {
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 1.3em;
+}
+.entry-prose h1 { font-size: 1.45em; }
+.entry-prose h2 { font-size: 1.25em; }
+.entry-prose h3,
+.entry-prose h4 { font-size: 1.1em; }
+.entry-prose ul { list-style: disc; padding-left: 1.4em; }
+.entry-prose ol { list-style: decimal; padding-left: 1.4em; }
+.entry-prose li + li { margin-top: 0.25em; }
+.entry-prose li > ul,
+.entry-prose li > ol { margin-top: 0.25em; }
+.entry-prose a {
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--primary));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.entry-prose blockquote {
+  border-left: 3px solid hsl(var(--border));
+  padding-left: 1em;
+  color: hsl(var(--muted-foreground));
+}
+.entry-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: hsl(var(--muted));
+  padding: 0.12em 0.38em;
+  border-radius: 4px;
+}
+.entry-prose pre {
+  overflow-x: auto;
+  background: hsl(var(--muted));
+  padding: 0.85em 1em;
+  border-radius: 8px;
+}
+.entry-prose pre code {
+  background: none;
+  padding: 0;
+}
+.entry-prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+.entry-prose th,
+.entry-prose td {
+  border: 1px solid hsl(var(--border));
+  padding: 0.35em 0.7em;
+  text-align: left;
+}
+.entry-prose hr {
+  border: 0;
+  border-top: 1px solid hsl(var(--border));
+}
+.entry-prose input[type='checkbox'] {
+  margin-right: 0.45em;
+}
