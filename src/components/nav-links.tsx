@@ -16,19 +16,21 @@ export function NavLinks({ isSuperAdmin }: { isSuperAdmin: boolean }) {
   const links = isSuperAdmin ? [...LINKS, { href: '/admin/super', label: 'Administration' }] : LINKS;
 
   return (
-    <nav aria-label="Main" className="flex flex-wrap items-center gap-1">
+    <nav
+      aria-label="Main"
+      className="flex flex-wrap items-center gap-0.5 rounded-full border border-white/[0.06] bg-white/[0.04] p-1"
+    >
       {links.map((link) => {
         const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
         return (
           <Link
             key={link.href}
             href={link.href}
+            prefetch={true}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'rounded-md px-3 py-1.5 text-sm transition-colors',
-              active
-                ? 'bg-primary/10 font-semibold text-foreground'
-                : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+              'rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 active:scale-[0.98]',
+              active ? 'bg-white/[0.12] text-white' : 'text-zinc-400 hover:text-white',
             )}
           >
             {link.label}

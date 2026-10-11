@@ -18,7 +18,7 @@ export default async function LandingPage({
       <header className="flex items-center justify-between py-6">
         <span className="text-xl font-semibold tracking-tight">Daybook</span>
         {user && (
-          <Link href="/dashboard" className={buttonStyles('outline', 'sm')}>
+          <Link href="/dashboard" prefetch={true} className={buttonStyles('outline', 'sm')}>
             Open dashboard
           </Link>
         )}
@@ -37,7 +37,7 @@ export default async function LandingPage({
           {params.error && (
             <p
               role="alert"
-              className="mt-6 max-w-sm rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+              className="mt-6 max-w-sm rounded-2xl border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive"
             >
               Sign-in did not complete. Use a Google account with a verified email, then try again.
             </p>
@@ -45,7 +45,7 @@ export default async function LandingPage({
 
           <div className="mt-8">
             {user ? (
-              <Link href="/dashboard" className={buttonStyles('primary')}>
+              <Link href="/dashboard" prefetch={true} className={buttonStyles('primary')}>
                 Go to your journal
               </Link>
             ) : (

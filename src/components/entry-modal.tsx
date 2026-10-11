@@ -17,11 +17,14 @@ export function EntryModal({
   startInEditMode,
   knownModules,
   onClose,
+  onMutated,
 }: {
   entry: EntryView;
   startInEditMode: boolean;
   knownModules: string[];
   onClose: () => void;
+  /** Called after a successful save or delete, so a client-side cache can refresh. */
+  onMutated?: () => void;
 }) {
   return (
     <Modal title={formatLongDate(entry.entryDate)} size="lg" onClose={onClose}>
@@ -31,6 +34,7 @@ export function EntryModal({
           startInEditMode={startInEditMode && entry.isMine}
           knownModules={knownModules}
           close={close}
+          onMutated={onMutated}
         />
       )}
     </Modal>
@@ -42,11 +46,13 @@ function EntryModalBody({
   startInEditMode,
   knownModules,
   close,
+  onMutated,
 }: {
   entry: EntryView;
   startInEditMode: boolean;
   knownModules: string[];
   close: () => void;
+  onMutated?: () => void;
 }) {
   const router = useRouter();
   const [editing, setEditing] = useState(startInEditMode);
@@ -60,10 +66,11 @@ function EntryModalBody({
   useEffect(() => {
     if (state.ok && !closedAfterSave.current) {
       closedAfterSave.current = true;
+      onMutated?.();
       router.refresh();
       close();
     }
-  }, [state.ok, router, close]);
+  }, [state.ok, router, close, onMutated]);
 
   function confirmDelete() {
     setDeleteError(null);
@@ -73,6 +80,7 @@ function EntryModalBody({
         setDeleteError(result.error);
         return;
       }
+      onMutated?.();
       router.refresh();
       close();
     });

@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef, useState } from 'react';
 import { createEntry } from '@/app/(protected)/journal/actions';
 import { Markdown } from '@/components/markdown';
 import { SubmitButton } from '@/components/submit-button';
-import { FieldError, FormNotice, inputStyles, labelStyles } from '@/components/ui';
+import { FieldError, FormNotice, SegmentedControl, inputStyles, labelStyles } from '@/components/ui';
 import type { ActionState } from '@/lib/action-state';
 import type { Workspace } from '@/lib/types';
 import { cn, formatNumber } from '@/lib/utils';
@@ -94,23 +94,16 @@ export function EntryEditor({ workspaces, defaultWorkspaceId, defaultDate, modul
           </div>
         )}
 
-        <div role="tablist" aria-label="Editor mode" className="ml-auto inline-flex rounded-md border border-border bg-card p-0.5">
-          {(['write', 'preview'] as const).map((value) => (
-            <button
-              key={value}
-              type="button"
-              role="tab"
-              aria-selected={mode === value}
-              onClick={() => setMode(value)}
-              className={cn(
-                'rounded px-3 py-1.5 text-sm capitalize transition-colors',
-                mode === value ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
-              )}
-            >
-              {value}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          label="Editor mode"
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: 'write', label: 'Write' },
+            { value: 'preview', label: 'Preview' },
+          ]}
+          className="ml-auto"
+        />
       </div>
       <FieldError>{state.fieldErrors?.entryDate ?? state.fieldErrors?.moduleName}</FieldError>
 
@@ -131,10 +124,10 @@ export function EntryEditor({ workspaces, defaultWorkspaceId, defaultDate, modul
           }}
           placeholder="What happened today? Markdown works: **bold**, lists, `code`, [links](https://example.com)."
           autoFocus
-          className="block w-full resize-none rounded-lg border border-border bg-card px-5 py-4 font-serif text-lg leading-relaxed placeholder:text-muted-foreground"
+          className="block w-full resize-none rounded-3xl border border-white/[0.08] bg-white/[0.03] px-5 py-4 font-serif text-lg leading-relaxed text-white shadow-[0_8px_32px_rgba(0,0,0,0.36)] backdrop-blur-2xl placeholder:text-zinc-500 focus:border-primary/50 focus:outline-none focus:ring-4 focus:ring-primary/10"
         />
       ) : (
-        <div className="min-h-80 rounded-lg border border-border bg-card px-5 py-4">
+        <div className="min-h-80 rounded-3xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.36)] px-5 py-4">
           {content.trim() ? (
             <Markdown>{content}</Markdown>
           ) : (

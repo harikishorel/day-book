@@ -10,8 +10,13 @@ export function isValidISODate(value: string): boolean {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 
+/** IANA time zone the app treats as "local" (APP_TIMEZONE, default UTC). Server-side only. */
+export function appTimeZone(): string {
+  return process.env.APP_TIMEZONE || 'UTC';
+}
+
 /** "Today" as YYYY-MM-DD in APP_TIMEZONE (default UTC). Server-side only. */
-export function todayISO(timeZone: string = process.env.APP_TIMEZONE || 'UTC'): string {
+export function todayISO(timeZone: string = appTimeZone()): string {
   try {
     return new Intl.DateTimeFormat('en-CA', {
       timeZone,
@@ -61,9 +66,3 @@ export const monthYear = (iso: string) => monthYearFmt.format(at(iso));
 export const dayOfMonth = (iso: string) => String(Number(iso.slice(8, 10)));
 
 export const formatNumber = (n: number) => new Intl.NumberFormat('en-US').format(n);
-
-export function dashboardHref(date: string, moduleName?: string | null): string {
-  const params = new URLSearchParams({ date });
-  if (moduleName) params.set('module', moduleName);
-  return `/dashboard?${params.toString()}`;
-}
