@@ -1,8 +1,12 @@
 import 'server-only';
 import { and, asc, eq, gte, isNotNull, lte, sql, type SQL } from 'drizzle-orm';
 import { diaryEntries, users } from '@/db/schema';
+import type { EntryScope } from '@/lib/constants';
 import { db } from '@/lib/db';
-import type { EntryView, Workspace } from '@/lib/types';
+import type { ActivityRow, EntryView, Workspace } from '@/lib/types';
+
+/** Safety cap for one range query. A normal three-month window is far below this. */
+const MAX_RANGE_ENTRIES = 2_000;
 
 /**
  * The privacy boundary, in one place.
@@ -21,11 +25,37 @@ function visibility(userId: string, workspace: Workspace): SQL | undefined {
   return workspace.orgRole === 'ORG_ADMIN' ? inOrg : and(inOrg, eq(diaryEntries.userId, userId));
 }
 
-export async function getEntriesForDay(
+type EntryRow = {
+  id: string;
+  content: string;
+  entryDate: string;
+  scope: EntryScope;
+  moduleName: string | null;
+  authorId: string;
+  authorName: string | null;
+  authorEmail: string;
+  createdAt: Date;
+};
+
+function toView(row: EntryRow, userId: string): EntryView {
+  return {
+    id: row.id,
+    content: row.content,
+    entryDate: row.entryDate,
+    scope: row.scope,
+    moduleName: row.moduleName,
+    authorName: row.authorName || row.authorEmail.split('@')[0] || row.authorEmail,
+    isMine: row.authorId === userId,
+    createdAt: row.createdAt.toISOString(),
+  };
+}
+
+/** Every visible entry between two dates (inclusive), oldest first. Powers the client cache. */
+export async function getEntriesInRange(
   userId: string,
   workspace: Workspace,
-  date: string,
-  moduleName?: string,
+  from: string,
+  to: string,
 ): Promise<EntryView[]> {
   const rows = await db
     .select({
@@ -41,50 +71,37 @@ export async function getEntriesForDay(
     })
     .from(diaryEntries)
     .innerJoin(users, eq(diaryEntries.userId, users.id))
-    .where(
-      and(
-        visibility(userId, workspace),
-        eq(diaryEntries.entryDate, date),
-        moduleName ? eq(diaryEntries.moduleName, moduleName) : undefined,
-      ),
-    )
-    .orderBy(asc(diaryEntries.createdAt))
-    .limit(100);
+    .where(and(visibility(userId, workspace), gte(diaryEntries.entryDate, from), lte(diaryEntries.entryDate, to)))
+    .orderBy(asc(diaryEntries.entryDate), asc(diaryEntries.createdAt))
+    .limit(MAX_RANGE_ENTRIES);
 
-  return rows.map((row) => ({
-    id: row.id,
-    content: row.content,
-    entryDate: row.entryDate,
-    scope: row.scope,
-    moduleName: row.moduleName,
-    authorName: row.authorName || row.authorEmail.split('@')[0] || row.authorEmail,
-    isMine: row.authorId === userId,
-    createdAt: row.createdAt.toISOString(),
-  }));
+  return rows.map((row) => toView(row, userId));
 }
 
-/** Entry counts per day, used for the dots on the date strip. */
-export async function getDayCounts(
+/** Entry counts per day, scope and module, without the entry bodies. Powers the year view. */
+export async function getActivityInRange(
   userId: string,
   workspace: Workspace,
   from: string,
   to: string,
-  moduleName?: string,
-): Promise<Record<string, number>> {
+): Promise<ActivityRow[]> {
   const rows = await db
-    .select({ date: diaryEntries.entryDate, total: sql<number>`count(*)` })
+    .select({
+      date: diaryEntries.entryDate,
+      scope: diaryEntries.scope,
+      moduleName: diaryEntries.moduleName,
+      total: sql<number>`count(*)`,
+    })
     .from(diaryEntries)
-    .where(
-      and(
-        visibility(userId, workspace),
-        gte(diaryEntries.entryDate, from),
-        lte(diaryEntries.entryDate, to),
-        moduleName ? eq(diaryEntries.moduleName, moduleName) : undefined,
-      ),
-    )
-    .groupBy(diaryEntries.entryDate);
+    .where(and(visibility(userId, workspace), gte(diaryEntries.entryDate, from), lte(diaryEntries.entryDate, to)))
+    .groupBy(diaryEntries.entryDate, diaryEntries.scope, diaryEntries.moduleName);
 
-  return Object.fromEntries(rows.map((row) => [row.date, Number(row.total)]));
+  return rows.map((row) => ({
+    date: row.date,
+    scope: row.scope,
+    moduleName: row.moduleName,
+    count: Number(row.total),
+  }));
 }
 
 /** Module names already used in an organization workspace (empty for Personal). */

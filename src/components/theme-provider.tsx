@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DEFAULT_THEME, THEMES, THEME_STORAGE_KEY, type Theme } from '@/lib/constants';
+import { canStorePreferences } from '@/lib/consent';
 
 type ThemeContextValue = { theme: Theme; setTheme: (theme: Theme) => void };
 
@@ -32,6 +33,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next);
     document.documentElement.setAttribute('data-theme', next);
+    // Respect an explicit "Reject All": the theme still applies, it just is not remembered.
+    if (!canStorePreferences()) return;
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {

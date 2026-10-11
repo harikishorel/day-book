@@ -2,12 +2,12 @@
 
 Multi-tenant daily diary and work journal. Next.js 15 (App Router, Server Actions), TiDB Cloud Serverless
 via Drizzle, Auth.js v5 (Google + email/password), Gemini summaries through the Vercel AI SDK, HSL theming
-and GSAP motion.(Testing)
+and GSAP motion.
 
 ## Setup
 
 ```bash
-npm install
+npm install                     # adds nextjs-toploader and zustand; refreshes package-lock.json (use this, not npm ci, the first time)
 cp .env.example .env.local      # fill in every value
 npx auth secret                 # prints an AUTH_SECRET to paste into .env.local
 npm run db:push                 # creates the tables in TiDB (or: db:generate, then db:migrate)
@@ -64,6 +64,28 @@ src/
   app/                routes, server actions
   components/         UI, theme provider, GSAP wrappers
 ```
+
+## Calendar and client cache
+
+`/dashboard` renders `AppleCalendarStudio` (Day, Week, Month and Year views). Date, view and module filter are local
+state mirrored into the URL with `history.replaceState`, so changing them never waits on the server.
+
+- The page seeds a Zustand store (`src/stores/calendar-store.ts`) with the selected month and the months either side.
+  Entries are indexed by `YYYY-MM-DD`; per-day counts by scope and module drive the cyan (Personal) and amber (Official) dots.
+- Moving outside the loaded window fetches only the missing months (`GET /api/calendar/entries`), or one year of
+  aggregated counts for the Year view (`GET /api/calendar/activity`). Requests are de-duplicated.
+- Both routes re-check the session, apply the same `visibility()` rules as everything else, and return 409 if the
+  workspace cookie changed in another tab.
+- Quick capture (Day and Week views) uses the `quickCreateEntry` server action, which returns the saved entry so it
+  appears immediately.
+- `loading.tsx` plus `<Link prefetch>` in the header and dashboard keep route changes instant; `nextjs-toploader`
+  shows progress for anything that is not prefetched. There is deliberately no `template.tsx`.
+
+## Cookie consent
+
+`CookieConsent` stores the choice in `localStorage` (`daybook-cookie-consent`). Essential storage (session, workspace)
+is always on. "Reject All" additionally stops the theme from being remembered; "Essential Only" and "Accept All"
+keep it. Analytics is a reserved flag: nothing is collected today.
 
 ## Notes
 

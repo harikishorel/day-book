@@ -173,7 +173,7 @@ export function MemberControls({
         value={role}
         disabled={pending}
         onChange={(event) => run(() => setMemberRole(organizationId, userId, event.target.value as OrgRole))}
-        className="h-8 rounded-md border border-border bg-card px-2 text-sm disabled:opacity-60"
+        className="h-8 rounded-full border border-white/10 bg-white/[0.06] px-3 text-sm text-white disabled:opacity-60"
       >
         {ORG_ROLES.map((value) => (
           <option key={value} value={value}>

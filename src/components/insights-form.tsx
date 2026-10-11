@@ -144,7 +144,7 @@ export function InsightsForm({ today, workspaceLabel, isOfficial, moduleSuggesti
 
       <section aria-live="polite" className="min-w-0 space-y-4">
         {!result && (
-          <div className="rounded-lg border border-dashed border-border bg-card p-8">
+          <div className="rounded-3xl border border-dashed border-white/[0.12] bg-white/[0.02] p-8">
             <h2 className="text-lg font-semibold">Pick a range to summarize</h2>
             <p className="mt-1 max-w-md text-muted-foreground">
               You will get accomplishments, ongoing tasks and blockers. Add a question to focus the answer.
@@ -164,7 +164,7 @@ export function InsightsForm({ today, workspaceLabel, isOfficial, moduleSuggesti
             </div>
 
             {isEmpty ? (
-              <div className="rounded-lg border border-border bg-card p-6">
+              <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.36)] p-6">
                 <p>{result.text}</p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Try a wider range, or switch workspace in the header.
@@ -176,7 +176,7 @@ export function InsightsForm({ today, workspaceLabel, isOfficial, moduleSuggesti
                   {toSections(result.text).map((section, index) => (
                     <article
                       key={`${section.title}-${index}`}
-                      className="rounded-lg border border-border bg-card p-5 first:md:col-span-2"
+                      className="rounded-3xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.36)] p-5 first:md:col-span-2"
                     >
                       <h2 className="mb-2 font-semibold">{section.title}</h2>
                       <Markdown size="sm">{section.body || 'None noted.'}</Markdown>

@@ -61,7 +61,7 @@ export function WorkspaceSwitcher({
         aria-label="Switch workspace"
         onClick={() => setOpen((v) => !v)}
         disabled={pending}
-        className="inline-flex h-9 max-w-56 items-center gap-2 rounded-md border border-border bg-card px-3 text-sm font-medium hover:bg-muted disabled:opacity-60"
+        className="inline-flex h-9 max-w-56 items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 text-sm font-medium text-white transition-all hover:bg-white/[0.09] active:scale-[0.98] disabled:opacity-60"
       >
         <span className="truncate">{title(current)}</span>
         <svg viewBox="0 0 20 20" className="size-3.5 shrink-0 text-muted-foreground" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -73,7 +73,7 @@ export function WorkspaceSwitcher({
         <ul
           role="listbox"
           aria-label="Workspaces"
-          className="absolute right-0 z-40 mt-2 w-72 overflow-hidden rounded-lg border border-border bg-card py-1 shadow-lg"
+          className="absolute right-0 z-50 mt-2 w-72 overflow-hidden rounded-3xl border border-white/10 bg-popover/90 py-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.5)] backdrop-blur-2xl"
         >
           {workspaces.map((workspace) => {
             const selected = workspace.id === currentId;

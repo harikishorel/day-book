@@ -26,9 +26,9 @@ export function DayPreview() {
         Sample day: Friday, October 9
       </p>
 
-      <article data-step className="rounded-sm border border-border border-l-4 border-l-primary bg-card p-4">
+      <article data-step className="rounded-2xl border border-border border-l-4 border-l-amber-400 bg-card p-4">
         <div className="mb-2 flex flex-wrap items-center gap-2">
-          <Chip tone="primary">Official</Chip>
+          <Chip tone="amber">Official</Chip>
           <Chip tone="outline">Backend</Chip>
         </div>
         <p className="font-serif leading-relaxed">
@@ -37,16 +37,16 @@ export function DayPreview() {
         </p>
       </article>
 
-      <article data-step className="rounded-sm border border-border border-l-4 border-l-border bg-card p-4">
+      <article data-step className="rounded-2xl border border-border border-l-4 border-l-cyan-400 bg-card p-4">
         <div className="mb-2">
-          <Chip>Personal</Chip>
+          <Chip tone="cyan">Personal</Chip>
         </div>
         <p className="font-serif leading-relaxed">
           Walked before standup and it helped. Want to write for ten minutes each evening instead of scrolling.
         </p>
       </article>
 
-      <section data-step className="rounded-lg bg-muted p-4">
+      <section data-step className="rounded-3xl bg-white/[0.05] p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold">Summary of Oct 2 to Oct 9, Backend</h2>
           <span className="rounded-full border border-border bg-card px-2.5 py-0.5 text-xs tabular-nums text-muted-foreground">

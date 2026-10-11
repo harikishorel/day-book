@@ -56,7 +56,7 @@ export default async function SuperAdminPage() {
       </div>
 
       {orgRows.length > 0 && (
-        <section aria-labelledby="assign-heading" className="rounded-lg border border-border bg-card p-6">
+        <section aria-labelledby="assign-heading" className="rounded-3xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.36)] p-6">
           <h2 id="assign-heading" className="mb-4 text-lg font-semibold">
             Assign an org admin or member
           </h2>
@@ -70,7 +70,7 @@ export default async function SuperAdminPage() {
         </h2>
 
         {orgRows.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-border bg-card p-8">
+          <div className="rounded-3xl border border-dashed border-white/[0.12] bg-white/[0.02] p-8">
             <p className="font-medium">No organizations yet</p>
             <p className="mt-1 text-muted-foreground">
               Use New organization to create one. People you add will see it in their workspace menu.
@@ -80,7 +80,7 @@ export default async function SuperAdminPage() {
           orgRows.map((org) => {
             const members = memberRows.filter((m) => m.organizationId === org.id);
             return (
-              <article key={org.id} className="rounded-lg border border-border bg-card">
+              <article key={org.id} className="rounded-3xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.36)]">
                 <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border px-5 py-3">
                   <h3 className="font-semibold">{org.name}</h3>
                   <p className="text-sm text-muted-foreground">Created {formatLongDate(org.createdAt.toISOString().slice(0, 10))}</p>
@@ -118,7 +118,7 @@ export default async function SuperAdminPage() {
         <h2 id="users-heading" className="text-lg font-semibold">
           Registered users ({userRows.length})
         </h2>
-        <div className="overflow-x-auto rounded-lg border border-border bg-card">
+        <div className="overflow-x-auto rounded-3xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.36)]">
           <table className="w-full min-w-xl text-left text-sm">
             <thead className="border-b border-border text-muted-foreground">
               <tr>

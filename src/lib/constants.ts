@@ -15,7 +15,7 @@ export type QueryStatus = (typeof QUERY_STATUSES)[number];
 
 export const THEMES = ['emerald', 'indigo', 'amber', 'zinc'] as const;
 export type Theme = (typeof THEMES)[number];
-export const DEFAULT_THEME: Theme = 'indigo';
+export const DEFAULT_THEME: Theme = 'emerald';
 export const THEME_STORAGE_KEY = 'daybook-theme';
 
 export const PERSONAL_WORKSPACE_ID = 'personal' as const;

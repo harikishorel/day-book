@@ -13,7 +13,7 @@ export function CredentialsForm() {
       <summary className="cursor-pointer text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">
         Sign in with email and password
       </summary>
-      <form action={formAction} className="mt-4 space-y-4 rounded-lg border border-border bg-card p-4">
+      <form action={formAction} className="mt-4 space-y-4 rounded-3xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.36)] p-4">
         <p className="text-sm text-muted-foreground">
           For accounts that have already set a password in Settings.
         </p>

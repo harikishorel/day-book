@@ -1,62 +1,49 @@
 @import 'tailwindcss';
 
 /*
- * Theme tokens are bare HSL triplets so Tailwind can compose alpha on top
- * (bg-primary/10). Switch themes by setting <html data-theme="...">.
- * Colour is used for fills, edges and rings; running text stays on --foreground
- * so every theme, including amber, keeps readable contrast.
+ * Apple-style dark system.
+ *
+ * Tokens are bare HSL triplets so Tailwind can compose alpha on top (bg-primary/10).
+ * Surfaces are translucent white over a deep green-black canvas (#0a0f0d), so the same
+ * `bg-card` / `border-border` / `bg-muted` utilities read as glass everywhere.
+ * Themes only change the accent; switch them with <html data-theme="...">.
  */
-:root,
-[data-theme='indigo'] {
-  --background: 232 33% 97%;
-  --foreground: 234 38% 11%;
-  --primary: 239 58% 46%;
-  --primary-foreground: 0 0% 100%;
-  --card: 0 0% 100%;
-  --border: 232 22% 88%;
-  --muted: 232 28% 94%;
-  --muted-foreground: 234 14% 40%;
-  --ring: 239 58% 46%;
-  --destructive: 0 70% 42%;
+:root {
+  color-scheme: dark;
+
+  --background: 156 20% 5%; /* #0a0f0d */
+  --foreground: 0 0% 100%;
+  --card: 0 0% 100% / 0.03;
+  --popover: 156 16% 8%;
+  --border: 0 0% 100% / 0.08;
+  --muted: 0 0% 100% / 0.06;
+  --muted-foreground: 240 5% 65%; /* zinc-400 */
+  --destructive: 0 84% 62%;
+
+  --primary: 158 64% 52%; /* #34d399 */
+  --primary-foreground: 156 40% 6%;
+  --ring: 158 64% 52%;
 }
 
 [data-theme='emerald'] {
-  --background: 150 22% 97%;
-  --foreground: 162 34% 9%;
-  --primary: 160 78% 26%;
-  --primary-foreground: 0 0% 100%;
-  --card: 0 0% 100%;
-  --border: 150 16% 86%;
-  --muted: 150 18% 93%;
-  --muted-foreground: 160 12% 36%;
-  --ring: 160 78% 26%;
-  --destructive: 0 70% 42%;
+  --primary: 158 64% 52%;
+  --primary-foreground: 156 40% 6%;
+  --ring: 158 64% 52%;
 }
-
+[data-theme='indigo'] {
+  --primary: 234 89% 74%;
+  --primary-foreground: 234 40% 8%;
+  --ring: 234 89% 74%;
+}
 [data-theme='amber'] {
-  --background: 44 32% 96%;
-  --foreground: 28 45% 8%;
-  --primary: 38 96% 54%;
-  --primary-foreground: 28 55% 8%;
-  --card: 44 40% 99%;
-  --border: 40 24% 84%;
-  --muted: 42 28% 92%;
-  --muted-foreground: 30 14% 34%;
-  --ring: 32 92% 36%;
-  --destructive: 0 70% 42%;
+  --primary: 43 96% 56%;
+  --primary-foreground: 35 60% 7%;
+  --ring: 43 96% 56%;
 }
-
 [data-theme='zinc'] {
-  --background: 240 5% 97%;
-  --foreground: 240 10% 5%;
-  --primary: 240 6% 14%;
-  --primary-foreground: 0 0% 98%;
-  --card: 0 0% 100%;
-  --border: 240 6% 88%;
-  --muted: 240 5% 94%;
-  --muted-foreground: 240 4% 38%;
-  --ring: 240 6% 14%;
-  --destructive: 0 70% 42%;
+  --primary: 240 5% 90%;
+  --primary-foreground: 240 10% 6%;
+  --ring: 240 5% 90%;
 }
 
 /* "inline" keeps var(--x) live, so an element with its own data-theme (the swatches) resolves its own palette. */
@@ -66,13 +53,14 @@
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
   --color-card: hsl(var(--card));
+  --color-popover: hsl(var(--popover));
   --color-border: hsl(var(--border));
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-ring: hsl(var(--ring));
   --color-destructive: hsl(var(--destructive));
 
-  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-literata), Georgia, 'Times New Roman', serif;
 }
 
@@ -87,11 +75,34 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Only <body> paints a background, so it propagates to the canvas and body::before can sit above it. */
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans);
+    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* A single ambient wash of the accent colour. Fixed and non-interactive, so it never repaints on scroll. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(48rem 30rem at 12% -10%, hsl(var(--primary) / 0.12), transparent 62%),
+      radial-gradient(40rem 26rem at 100% 0%, hsl(190 90% 55% / 0.05), transparent 60%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #fff;
+    letter-spacing: -0.022em;
   }
 
   :focus-visible {
@@ -100,15 +111,42 @@
   }
 
   ::selection {
-    background-color: hsl(var(--primary) / 0.22);
+    background-color: hsl(var(--primary) / 0.3);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+  }
+}
+
+/* One quick settle used when the calendar swaps views. CSS only, so it never touches layout. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-rise {
+  animation: rise-in 0.32s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
   }
 }
 
 /* Rendered Markdown (diary entries and AI summaries). Serif for reading. */
 .entry-prose {
-  font-family: var(--font-literata), Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 1.0625rem;
   line-height: 1.7;
+  letter-spacing: 0;
   max-width: 68ch;
   overflow-wrap: anywhere;
 }
@@ -123,7 +161,7 @@
 .entry-prose h2,
 .entry-prose h3,
 .entry-prose h4 {
-  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   line-height: 1.25;
   margin-top: 1.3em;
@@ -144,7 +182,7 @@
   text-underline-offset: 3px;
 }
 .entry-prose blockquote {
-  border-left: 3px solid hsl(var(--border));
+  border-left: 3px solid hsl(var(--primary) / 0.5);
   padding-left: 1em;
   color: hsl(var(--muted-foreground));
 }
@@ -153,13 +191,13 @@
   font-size: 0.88em;
   background: hsl(var(--muted));
   padding: 0.12em 0.38em;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 .entry-prose pre {
   overflow-x: auto;
-  background: hsl(var(--muted));
+  background: hsl(0 0% 0% / 0.3);
   padding: 0.85em 1em;
-  border-radius: 8px;
+  border-radius: 16px;
 }
 .entry-prose pre code {
   background: none;
