@@ -31,7 +31,7 @@ export function EntryCard({
       <button
         type="button"
         onClick={() => onOpen(entry, false)}
-        className="block w-full rounded-2xl border border-white/[0.06] bg-white/[0.04] p-3 text-left transition-all duration-200 hover:bg-white/[0.08] active:scale-[0.98]"
+        className="block w-full rounded-2xl border border-white/[0.06] bg-white/[0.04] p-3 text-left transition-[color,background-color,border-color,box-shadow,scale,filter] duration-150 ease-out hover:bg-white/[0.08] active:scale-[0.98]"
       >
         <span className="flex items-center gap-2 text-[11px] text-zinc-400">
           <GlowDot scope={entry.scope} level={3} size="sm" />

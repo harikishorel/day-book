@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { EntryCard } from '@/components/calendar/entry-card';
 import { QuickCapture } from '@/components/calendar/quick-capture';
 import { EntrySkeleton, GlowDot, type ViewProps } from '@/components/calendar/shared';
-import { glassCard } from '@/components/ui';
+import { surfaceCard } from '@/components/ui';
 import { entryCountLabel, filterByModule, formatHourLabel, monthKey, zonedHourMinute } from '@/lib/calendar';
 import type { EntryView } from '@/lib/types';
 import { cn, dayOfMonth, monthYear, weekdayLong } from '@/lib/utils';
@@ -32,7 +32,7 @@ export function DayView({ date, moduleFilter, timeZone, isOfficial, showAuthors,
 
   return (
     <div className="grid gap-6 lg:grid-cols-[11rem_1fr] lg:gap-8">
-      <aside className={cn(glassCard, 'p-5 lg:sticky lg:top-24 lg:self-start')}>
+      <aside className={cn(surfaceCard, 'p-5 lg:sticky lg:top-24 lg:self-start')}>
         <p className="text-6xl font-semibold leading-none tracking-tight text-white tabular-nums">{dayOfMonth(date)}</p>
         <p className="mt-3 text-lg font-medium text-white">{weekdayLong(date)}</p>
         <p className="text-zinc-400">{monthYear(date)}</p>

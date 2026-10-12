@@ -4,6 +4,17 @@ import { cn } from '@/lib/utils';
 export type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md';
 
+/**
+ * Press feedback. Lists the properties that change on hover/press instead of `transition-all`, so a hover
+ * never animates layout, filters or backdrop-filter on the element (or re-rasterises blurred ancestors).
+ * Tailwind v4 scales via the `scale` property, which is why it is listed.
+ */
+export const pressable =
+  'transition-[color,background-color,border-color,box-shadow,scale,filter] duration-150 ease-out active:scale-[0.98]';
+
+/** Flat variant of glassCard for big in-page panels: nothing scrolls behind them, so blur would only cost paint time. */
+export const surfaceCard = 'bg-white/[0.03] border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.36)] rounded-3xl';
+
 /** The glass panel used for top-level surfaces. Nest plain `bg-white/[0.04]` cards inside it, not more blur. */
 export const glassCard =
   'backdrop-blur-2xl bg-white/[0.03] border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.36)] rounded-3xl';
@@ -11,7 +22,8 @@ export const glassCard =
 export function buttonStyles(variant: ButtonVariant = 'primary', size: ButtonSize = 'md'): string {
   return cn(
     'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none',
-    'transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
+    pressable,
+    'disabled:pointer-events-none disabled:opacity-50',
     size === 'sm' ? 'h-8 px-4 text-sm' : 'h-10 px-5 text-sm',
     variant === 'primary' && 'bg-primary text-primary-foreground shadow-lg shadow-primary/20 hover:brightness-110',
     variant === 'outline' && 'border border-white/10 bg-white/[0.05] text-white hover:bg-white/[0.1]',
@@ -27,10 +39,6 @@ export const inputStyles =
 export const textareaStyles =
   'w-full rounded-3xl border border-white/10 bg-white/[0.05] px-4 py-3 text-sm text-white placeholder:text-zinc-500 ' +
   'transition-colors hover:bg-white/[0.07] focus:border-primary/60 focus:bg-white/[0.08] focus:outline-none focus:ring-4 focus:ring-primary/15 disabled:opacity-60';
-
-export const selectStyles =
-  'h-9 cursor-pointer rounded-full border border-white/10 bg-white/[0.06] pl-4 pr-8 text-sm font-medium text-white ' +
-  'transition-colors hover:bg-white/[0.1] focus:border-primary/60 focus:outline-none focus:ring-4 focus:ring-primary/15';
 
 export const labelStyles = 'mb-1.5 block text-sm font-medium text-white';
 
@@ -80,7 +88,8 @@ export function SegmentedControl<T extends string>({
           aria-checked={option.value === value}
           onClick={() => onChange(option.value)}
           className={cn(
-            'relative z-10 h-8 rounded-full px-4 text-sm font-medium transition-colors active:scale-[0.98]',
+            'relative z-10 h-8 rounded-full px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40',
+            pressable,
             option.value === value ? 'text-white' : 'text-zinc-400 hover:text-white',
           )}
         >
@@ -137,5 +146,50 @@ export function Chip({
     >
       {children}
     </span>
+  );
+}
+
+/** The one chevron every dropdown uses, so the arrow always sits in the same place. */
+export function ChevronDown({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/**
+ * The round number behind every calendar day (calendar views and the date picker share it).
+ * Selected = filled accent, today = accent ring, otherwise plain. Hover is only added when `interactive`,
+ * and only to this circle, so it never bleeds into neighbouring cells.
+ */
+export function dayChipStyles({
+  size = 'md',
+  isSelected = false,
+  isToday = false,
+  muted = false,
+  interactive = false,
+}: {
+  size?: 'sm' | 'md' | 'lg';
+  isSelected?: boolean;
+  isToday?: boolean;
+  muted?: boolean;
+  interactive?: boolean;
+}): string {
+  return cn(
+    'inline-flex shrink-0 items-center justify-center rounded-full font-medium tabular-nums',
+    size === 'sm' && 'size-6 text-[11px]',
+    size === 'md' && 'size-8 text-sm',
+    size === 'lg' && 'size-9 text-sm',
+    isSelected
+      ? 'bg-primary font-semibold text-primary-foreground shadow-[0_0_16px_-2px_hsl(var(--primary)/0.55)]'
+      : isToday
+        ? 'font-semibold text-primary ring-1 ring-primary/50'
+        : muted
+          ? 'text-zinc-600'
+          : 'text-zinc-200',
+    interactive && pressable,
+    interactive && (isSelected ? 'hover:brightness-110' : 'hover:bg-white/[0.1]'),
+    interactive && 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40',
   );
 }

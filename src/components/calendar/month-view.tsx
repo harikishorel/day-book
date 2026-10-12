@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import { DayDots, ScopeLegend, type ViewProps } from '@/components/calendar/shared';
-import { glassCard } from '@/components/ui';
+import { dayChipStyles, pressable, surfaceCard } from '@/components/ui';
 import { WEEKDAY_SHORT, effectiveCounts, entryCountLabel, monthGrid, monthKey } from '@/lib/calendar';
 import { cn, dayOfMonth, formatLongDate } from '@/lib/utils';
 import { useCalendarStore } from '@/stores/calendar-store';
@@ -15,14 +15,14 @@ export function MonthView({ date, today, moduleFilter, onPick }: ViewProps) {
   const cells = useMemo(() => monthGrid(`${month}-01`), [month]);
 
   return (
-    <div className={cn(glassCard, 'space-y-4 p-3 sm:p-5')} aria-busy={!loaded}>
+    <div className={cn(surfaceCard, 'space-y-4 p-3 sm:p-5')} aria-busy={!loaded}>
       <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-medium text-zinc-400">
         {WEEKDAY_SHORT.map((label) => (
           <span key={label}>{label}</span>
         ))}
       </div>
 
-      <div className={cn('grid grid-cols-7 gap-1.5 transition-opacity', !loaded && 'opacity-60')}>
+      <div className={cn('grid grid-cols-7 gap-1.5', !loaded && 'opacity-60')}>
         {cells.map((day) => {
           const summary = summaries[day];
           const { personal, official } = effectiveCounts(summary, moduleFilter);
@@ -43,18 +43,13 @@ export function MonthView({ date, today, moduleFilter, onPick }: ViewProps) {
               aria-label={`${formatLongDate(day)}, ${entryCountLabel(total)}`}
               aria-current={day === today ? 'date' : undefined}
               className={cn(
-                'flex min-h-16 flex-col items-center justify-between rounded-2xl border border-transparent p-1.5 transition-all duration-200 hover:bg-white/[0.07] active:scale-[0.98] sm:min-h-24 sm:items-start sm:p-3',
+                'flex min-h-16 flex-col items-center justify-between rounded-2xl p-1.5 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 sm:min-h-24 sm:items-start sm:p-3',
+                pressable,
                 glow,
-                day === date && 'border-white/25 bg-white/[0.07]',
-                inMonth ? 'text-white' : 'text-zinc-600',
+                day === date && 'bg-white/[0.05]',
               )}
             >
-              <span
-                className={cn(
-                  'inline-flex size-7 items-center justify-center rounded-full text-sm font-medium tabular-nums',
-                  day === today && 'bg-primary text-primary-foreground',
-                )}
-              >
+              <span className={dayChipStyles({ size: 'md', isSelected: day === date, isToday: day === today, muted: !inMonth })}>
                 {dayOfMonth(day)}
               </span>
               <span className="flex h-2 items-center sm:w-full sm:justify-start">

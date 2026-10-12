@@ -91,7 +91,7 @@ export function Modal({ title, onClose, size = 'md', children }: ModalProps) {
             type="button"
             onClick={close}
             aria-label="Close"
-            className="-mr-2 -mt-1 inline-flex size-8 items-center justify-center rounded-full text-zinc-400 transition-all hover:bg-white/[0.1] hover:text-white active:scale-[0.98]"
+            className="-mr-2 -mt-1 inline-flex size-8 items-center justify-center rounded-full text-zinc-400 transition-[color,background-color,border-color,box-shadow,scale,filter] duration-150 ease-out hover:bg-white/[0.1] hover:text-white active:scale-[0.98]"
           >
             <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               <path d="M5 5l10 10M15 5L5 15" strokeLinecap="round" />

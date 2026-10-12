@@ -8,6 +8,7 @@ import {
   setMemberRole,
 } from '@/app/(protected)/admin/super/actions';
 import { Modal } from '@/components/modal';
+import { Select } from '@/components/select';
 import { SubmitButton } from '@/components/submit-button';
 import { Button, FieldError, FormNotice, inputStyles, labelStyles } from '@/components/ui';
 import type { ActionState } from '@/lib/action-state';
@@ -58,14 +59,13 @@ function CreateOrgForm({ users, close }: { users: UserOption[]; close: () => voi
         <label htmlFor="org-admin" className={labelStyles}>
           First org admin <span className="font-normal text-muted-foreground">(optional)</span>
         </label>
-        <select id="org-admin" name="adminUserId" defaultValue="" className={inputStyles}>
-          <option value="">Assign later</option>
-          {users.map((user) => (
-            <option key={user.id} value={user.id}>
-              {user.label}
-            </option>
-          ))}
-        </select>
+        <Select
+          id="org-admin"
+          name="adminUserId"
+          defaultValue=""
+          block
+          options={[{ value: '', label: 'Assign later' }, ...users.map((user) => ({ value: user.id, label: user.label }))]}
+        />
         <FieldError>{state.fieldErrors?.adminUserId}</FieldError>
       </div>
 
@@ -91,16 +91,13 @@ export function AssignMemberForm({ orgs, users }: { orgs: OrgOption[]; users: Us
           <label htmlFor="assign-org" className={labelStyles}>
             Organization
           </label>
-          <select id="assign-org" name="organizationId" required defaultValue="" className={inputStyles}>
-            <option value="" disabled>
-              Choose…
-            </option>
-            {orgs.map((org) => (
-              <option key={org.id} value={org.id}>
-                {org.name}
-              </option>
-            ))}
-          </select>
+          <Select
+            id="assign-org"
+            name="organizationId"
+            placeholder="Choose…"
+            block
+            options={orgs.map((org) => ({ value: org.id, label: org.name }))}
+          />
           <FieldError>{state.fieldErrors?.organizationId}</FieldError>
         </div>
 
@@ -108,16 +105,13 @@ export function AssignMemberForm({ orgs, users }: { orgs: OrgOption[]; users: Us
           <label htmlFor="assign-user" className={labelStyles}>
             User
           </label>
-          <select id="assign-user" name="userId" required defaultValue="" className={inputStyles}>
-            <option value="" disabled>
-              Choose…
-            </option>
-            {users.map((user) => (
-              <option key={user.id} value={user.id}>
-                {user.label}
-              </option>
-            ))}
-          </select>
+          <Select
+            id="assign-user"
+            name="userId"
+            placeholder="Choose…"
+            block
+            options={users.map((user) => ({ value: user.id, label: user.label }))}
+          />
           <FieldError>{state.fieldErrors?.userId}</FieldError>
         </div>
 
@@ -125,13 +119,13 @@ export function AssignMemberForm({ orgs, users }: { orgs: OrgOption[]; users: Us
           <label htmlFor="assign-role" className={labelStyles}>
             Role
           </label>
-          <select id="assign-role" name="role" defaultValue="ORG_ADMIN" className={inputStyles}>
-            {ORG_ROLES.map((role) => (
-              <option key={role} value={role}>
-                {ROLE_TEXT[role]}
-              </option>
-            ))}
-          </select>
+          <Select
+            id="assign-role"
+            name="role"
+            defaultValue="ORG_ADMIN"
+            block
+            options={ORG_ROLES.map((role) => ({ value: role, label: ROLE_TEXT[role] }))}
+          />
           <FieldError>{state.fieldErrors?.role}</FieldError>
         </div>
       </div>
@@ -168,19 +162,16 @@ export function MemberControls({
 
   return (
     <div className="flex flex-wrap items-center justify-end gap-2">
-      <select
+      <Select
         aria-label={`Role for ${label}`}
+        size="xs"
+        align="end"
+        menuMinWidth={140}
         value={role}
         disabled={pending}
-        onChange={(event) => run(() => setMemberRole(organizationId, userId, event.target.value as OrgRole))}
-        className="h-8 rounded-full border border-white/10 bg-white/[0.06] px-3 text-sm text-white disabled:opacity-60"
-      >
-        {ORG_ROLES.map((value) => (
-          <option key={value} value={value}>
-            {ROLE_TEXT[value]}
-          </option>
-        ))}
-      </select>
+        onChange={(next) => run(() => setMemberRole(organizationId, userId, next as OrgRole))}
+        options={ORG_ROLES.map((value) => ({ value, label: ROLE_TEXT[value] }))}
+      />
       <Button
         variant="ghost"
         size="sm"

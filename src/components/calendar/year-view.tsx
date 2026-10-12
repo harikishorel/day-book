@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import { DayDots, ScopeLegend, type ViewProps } from '@/components/calendar/shared';
-import { glassCard } from '@/components/ui';
+import { dayChipStyles, pressable, surfaceCard } from '@/components/ui';
 import {
   MONTH_NAMES,
   WEEKDAY_NARROW,
@@ -42,8 +42,8 @@ export function YearView({ date, today, moduleFilter, onPick }: ViewProps) {
   }, [summaries, year, moduleFilter]);
 
   return (
-    <div className={cn(glassCard, 'space-y-5 p-4 sm:p-6')} aria-busy={!loaded}>
-      <div className={cn('grid grid-cols-2 gap-3 transition-opacity sm:grid-cols-3 sm:gap-4 lg:grid-cols-4', !loaded && 'opacity-60')}>
+    <div className={cn(surfaceCard, 'space-y-5 p-4 sm:p-6')} aria-busy={!loaded}>
+      <div className={cn('grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4', !loaded && 'opacity-60')}>
         {months.map(({ month, cells }) => {
           const isCurrentMonth = isoFrom(year, month, 1).slice(0, 7) === today.slice(0, 7);
           return (
@@ -52,7 +52,8 @@ export function YearView({ date, today, moduleFilter, onPick }: ViewProps) {
                 type="button"
                 onClick={() => onPick(monthOf(date) === month ? date : isoFrom(year, month, 1), 'month')}
                 className={cn(
-                  'mb-2 rounded-full px-2 py-0.5 text-sm font-semibold tracking-tight transition-all hover:bg-white/[0.08] active:scale-[0.98]',
+                  'mb-2 rounded-full px-2 py-0.5 text-sm font-semibold tracking-tight hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40',
+                  pressable,
                   isCurrentMonth ? 'text-primary' : 'text-white',
                 )}
               >
@@ -71,23 +72,20 @@ export function YearView({ date, today, moduleFilter, onPick }: ViewProps) {
                   const summary = summaries[day];
                   const { personal, official } = effectiveCounts(summary, moduleFilter);
                   return (
-                    <button
-                      key={day}
-                      type="button"
-                      onClick={() => onPick(day, 'day')}
-                      aria-label={`${formatLongDate(day)}, ${entryCountLabel(personal + official)}`}
-                      aria-current={day === today ? 'date' : undefined}
-                      className={cn(
-                        'relative flex aspect-square items-start justify-center rounded-full pt-[3px] text-[10px] tabular-nums transition-colors hover:bg-white/[0.1]',
-                        day === today ? 'bg-primary font-semibold text-primary-foreground' : 'text-zinc-300',
-                        day === date && day !== today && 'ring-1 ring-white/30',
-                      )}
-                    >
-                      {dayOfMonth(day)}
-                      <span className="absolute inset-x-0 bottom-[2px] flex justify-center">
+                    <div key={day} className="flex h-9 flex-col items-center gap-0.5">
+                      <button
+                        type="button"
+                        onClick={() => onPick(day, 'day')}
+                        aria-label={`${formatLongDate(day)}, ${entryCountLabel(personal + official)}`}
+                        aria-current={day === today ? 'date' : undefined}
+                        className={dayChipStyles({ size: 'sm', isSelected: day === date, isToday: day === today, interactive: true })}
+                      >
+                        {dayOfMonth(day)}
+                      </button>
+                      <span className="flex h-1.5 items-center" aria-hidden="true">
                         <DayDots summary={summary} moduleFilter={moduleFilter} size="sm" />
                       </span>
-                    </button>
+                    </div>
                   );
                 })}
               </div>

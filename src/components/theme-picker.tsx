@@ -26,7 +26,7 @@ export function ThemePicker() {
             aria-checked={selected}
             onClick={() => setTheme(value)}
             className={cn(
-              'flex items-center gap-3 rounded-2xl border p-3 text-left transition-all active:scale-[0.98]',
+              'flex items-center gap-3 rounded-2xl border p-3 text-left transition-[color,background-color,border-color,box-shadow,scale,filter] duration-150 ease-out active:scale-[0.98]',
               selected ? 'border-primary/60 bg-white/[0.04] ring-4 ring-primary/15' : 'border-white/10 hover:bg-white/[0.06]',
             )}
           >

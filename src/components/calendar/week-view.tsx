@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { EntryCard } from '@/components/calendar/entry-card';
 import { QuickCapture } from '@/components/calendar/quick-capture';
 import type { ViewProps } from '@/components/calendar/shared';
-import { glassCard } from '@/components/ui';
+import { dayChipStyles, pressable, surfaceCard } from '@/components/ui';
 import { filterByModule, monthKey, weekDays } from '@/lib/calendar';
 import type { EntryView } from '@/lib/types';
 import { cn, dayOfMonth, weekdayShort } from '@/lib/utils';
@@ -64,7 +64,7 @@ function WeekColumn({
     <section
       aria-label={`${weekdayShort(day)} ${dayOfMonth(day)}`}
       className={cn(
-        glassCard,
+        surfaceCard,
         'flex w-[78vw] max-w-72 shrink-0 snap-start flex-col gap-3 p-3 lg:w-auto lg:max-w-none lg:min-w-0',
         isSelected && 'border-white/25',
       )}
@@ -73,16 +73,9 @@ function WeekColumn({
         type="button"
         onClick={() => onPick(day, 'day')}
         aria-label={`Open ${weekdayShort(day)} ${dayOfMonth(day)}`}
-        className="flex items-center gap-2 rounded-2xl p-1 text-left transition-all hover:bg-white/[0.06] active:scale-[0.98]"
+        className={cn('flex items-center gap-2 rounded-2xl p-1 text-left hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40', pressable)}
       >
-        <span
-          className={cn(
-            'inline-flex size-9 items-center justify-center rounded-full text-lg font-semibold tabular-nums',
-            isToday ? 'bg-primary text-primary-foreground' : 'text-white',
-          )}
-        >
-          {dayOfMonth(day)}
-        </span>
+        <span className={cn(dayChipStyles({ size: 'lg', isSelected, isToday }), 'text-base')}>{dayOfMonth(day)}</span>
         <span className="text-sm text-zinc-400">{weekdayShort(day)}</span>
       </button>
 

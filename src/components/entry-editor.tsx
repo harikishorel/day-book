@@ -2,12 +2,15 @@
 
 import { useActionState, useEffect, useRef, useState } from 'react';
 import { createEntry } from '@/app/(protected)/journal/actions';
+import { Combobox } from '@/components/combobox';
+import { DatePicker } from '@/components/date-picker';
 import { Markdown } from '@/components/markdown';
+import { Select } from '@/components/select';
 import { SubmitButton } from '@/components/submit-button';
-import { FieldError, FormNotice, SegmentedControl, inputStyles, labelStyles } from '@/components/ui';
+import { FieldError, FormNotice, SegmentedControl, labelStyles } from '@/components/ui';
 import type { ActionState } from '@/lib/action-state';
 import type { Workspace } from '@/lib/types';
-import { cn, formatNumber } from '@/lib/utils';
+import { formatNumber } from '@/lib/utils';
 
 type Props = {
   workspaces: Workspace[];
@@ -43,34 +46,25 @@ export function EntryEditor({ workspaces, defaultWorkspaceId, defaultDate, modul
           <label htmlFor="entry-date" className={labelStyles}>
             Date
           </label>
-          <input
-            id="entry-date"
-            name="entryDate"
-            type="date"
-            required
-            value={date}
-            onChange={(event) => setDate(event.target.value)}
-            className={cn(inputStyles, 'w-44')}
-          />
+          <DatePicker id="entry-date" name="entryDate" value={date} onChange={setDate} className="sm:w-52" />
         </div>
 
         <div className="min-w-48 flex-1 sm:flex-none">
           <label htmlFor="entry-workspace" className={labelStyles}>
             Workspace
           </label>
-          <select
+          <Select
             id="entry-workspace"
             name="workspaceId"
             value={workspaceId}
-            onChange={(event) => setWorkspaceId(event.target.value)}
-            className={cn(inputStyles, 'sm:w-64')}
-          >
-            {workspaces.map((w) => (
-              <option key={w.id} value={w.id}>
-                {w.kind === 'PERSONAL' ? '👤 Personal Workspace' : `🏢 ${w.label}`}
-              </option>
-            ))}
-          </select>
+            onChange={setWorkspaceId}
+            block
+            className="sm:w-64"
+            options={workspaces.map((w) => ({
+              value: w.id,
+              label: w.kind === 'PERSONAL' ? '👤 Personal Workspace' : `🏢 ${w.label}`,
+            }))}
+          />
         </div>
 
         {isOfficial && (
@@ -78,19 +72,14 @@ export function EntryEditor({ workspaces, defaultWorkspaceId, defaultDate, modul
             <label htmlFor="entry-module" className={labelStyles}>
               Module <span className="font-normal text-muted-foreground">(optional)</span>
             </label>
-            <input
+            <Combobox
               id="entry-module"
               name="moduleName"
-              list="module-options"
               maxLength={100}
               placeholder="Frontend, Backend, DevOps…"
-              className={cn(inputStyles, 'sm:w-56')}
+              suggestions={moduleSuggestions}
+              className="sm:w-56"
             />
-            <datalist id="module-options">
-              {moduleSuggestions.map((name) => (
-                <option key={name} value={name} />
-              ))}
-            </datalist>
           </div>
         )}
 
