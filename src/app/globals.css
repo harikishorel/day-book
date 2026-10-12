@@ -120,7 +120,16 @@
   }
 }
 
-/* One quick settle used when the calendar swaps views. CSS only, so it never touches layout. */
+/* Opacity-only fades: no transform, so no extra compositing layer under blurred or hovered children. */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade {
+  animation: fade-in 0.16s ease-out both;
+}
+
+/* One quick settle for the cookie card. CSS only, so it never touches layout. */
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -136,7 +145,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-rise {
+  .animate-rise,
+  .animate-fade {
     animation: none;
   }
 }

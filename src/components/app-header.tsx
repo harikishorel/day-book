@@ -58,7 +58,7 @@ export function AppHeader({
             <form action={signOutAction}>
               <button
                 type="submit"
-                className="rounded-full px-3 py-1.5 text-sm text-zinc-400 transition-all hover:bg-white/[0.08] hover:text-white active:scale-[0.98]"
+                className="rounded-full px-3 py-1.5 text-sm text-zinc-400 transition-[color,background-color,border-color,box-shadow,scale,filter] duration-150 ease-out hover:bg-white/[0.08] hover:text-white active:scale-[0.98]"
               >
                 Sign out
               </button>

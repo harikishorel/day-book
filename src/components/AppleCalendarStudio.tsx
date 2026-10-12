@@ -9,7 +9,8 @@ import type { ViewProps } from '@/components/calendar/shared';
 import { WeekView } from '@/components/calendar/week-view';
 import { YearView } from '@/components/calendar/year-view';
 import { EntryModal } from '@/components/entry-modal';
-import { Button, SegmentedControl, buttonStyles, glassCard, selectStyles } from '@/components/ui';
+import { Select, type SelectOption } from '@/components/select';
+import { Button, SegmentedControl, buttonStyles, pressable, surfaceCard } from '@/components/ui';
 import {
   CALENDAR_MAX_YEAR,
   CALENDAR_MIN_YEAR,
@@ -51,6 +52,8 @@ export type AppleCalendarStudioProps = {
   /** Entries for the month of `initialDate` and the months either side. */
   seed: CalendarSeed;
 };
+
+const MONTH_OPTIONS: SelectOption[] = MONTH_NAMES.map((name, index) => ({ value: String(index + 1), label: name }));
 
 const VIEW_OPTIONS = [
   { value: 'day', label: 'Day' },
@@ -126,10 +129,11 @@ function Studio({
   }, [date, view, moduleFilter]);
 
   const title = useMemo(() => viewTitle(view, date), [view, date]);
-  const years = useMemo(() => {
+  // 2020-2035, widened if the URL points at a year outside that range so the current year is always listed.
+  const yearOptions = useMemo<SelectOption[]>(() => {
     const low = Math.min(CALENDAR_MIN_YEAR, year);
     const high = Math.max(CALENDAR_MAX_YEAR, year);
-    return Array.from({ length: high - low + 1 }, (_, i) => low + i);
+    return Array.from({ length: high - low + 1 }, (_, i) => ({ value: String(low + i), label: String(low + i) }));
   }, [year]);
 
   function shift(direction: 1 | -1) {
@@ -167,7 +171,7 @@ function Studio({
 
   return (
     <div className="space-y-5">
-      <header className={cn(glassCard, 'space-y-4 p-4 sm:p-6')}>
+      <header className={cn(surfaceCard, 'space-y-4 p-4 sm:p-6')}>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
@@ -183,37 +187,30 @@ function Studio({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <select
+            <Select
               aria-label="Month"
-              value={monthOf(date)}
-              onChange={(event) => jump(year, Number(event.target.value))}
-              className={selectStyles}
-            >
-              {MONTH_NAMES.map((name, index) => (
-                <option key={name} value={index + 1}>
-                  {name}
-                </option>
-              ))}
-            </select>
-            <select
+              size="sm"
+              className="w-36"
+              value={String(monthOf(date))}
+              options={MONTH_OPTIONS}
+              onChange={(next) => jump(year, Number(next))}
+            />
+            <Select
               aria-label="Year"
-              value={year}
-              onChange={(event) => jump(Number(event.target.value), monthOf(date))}
-              className={selectStyles}
-            >
-              {years.map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
+              size="sm"
+              className="w-28"
+              menuMinWidth={112}
+              value={String(year)}
+              options={yearOptions}
+              onChange={(next) => jump(Number(next), monthOf(date))}
+            />
 
             <div className="inline-flex items-center rounded-full border border-white/[0.06] bg-white/[0.06] p-1">
               <StepButton label={`Previous ${view}`} direction="prev" onClick={() => shift(-1)} />
               <button
                 type="button"
                 onClick={() => setDate(today)}
-                className="h-8 rounded-full px-3 text-sm font-medium text-white transition-all hover:bg-white/10 active:scale-[0.98]"
+                className={cn('h-8 rounded-full px-3 text-sm font-medium text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40', pressable)}
               >
                 Today
               </button>
@@ -236,7 +233,8 @@ function Studio({
                     aria-pressed={active}
                     onClick={() => setModuleFilter(name)}
                     className={cn(
-                      'rounded-full border px-3 py-1 transition-all active:scale-[0.98]',
+                      'rounded-full border px-3 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40',
+                      pressable,
                       active
                         ? 'border-primary/50 bg-primary/15 text-white'
                         : 'border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.09]',
@@ -274,7 +272,7 @@ function Studio({
         </div>
       )}
 
-      <section key={view} aria-label={`${title.primary} ${title.secondary}`.trim()} className="animate-rise">
+      <section key={view} aria-label={`${title.primary} ${title.secondary}`.trim()} className="animate-fade">
         {view === 'day' && <DayView {...viewProps} />}
         {view === 'week' && <WeekView {...viewProps} />}
         {view === 'month' && <MonthView {...viewProps} />}
@@ -300,7 +298,7 @@ function StepButton({ label, direction, onClick }: { label: string; direction: '
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="inline-flex size-8 items-center justify-center rounded-full text-zinc-300 transition-all hover:bg-white/10 hover:text-white active:scale-[0.98]"
+      className={cn('inline-flex size-8 items-center justify-center rounded-full text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40', pressable)}
     >
       <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <path d={direction === 'prev' ? 'M12 5l-5 5 5 5' : 'M8 5l5 5-5 5'} strokeLinecap="round" strokeLinejoin="round" />

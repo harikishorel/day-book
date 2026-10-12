@@ -29,7 +29,7 @@ export function NavLinks({ isSuperAdmin }: { isSuperAdmin: boolean }) {
             prefetch={true}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 active:scale-[0.98]',
+              'rounded-full px-3.5 py-1.5 text-sm font-medium transition-[color,background-color,border-color,box-shadow,scale,filter] duration-150 ease-out active:scale-[0.98]',
               active ? 'bg-white/[0.12] text-white' : 'text-zinc-400 hover:text-white',
             )}
           >

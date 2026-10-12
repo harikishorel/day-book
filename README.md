@@ -81,6 +81,19 @@ state mirrored into the URL with `history.replaceState`, so changing them never 
 - `loading.tsx` plus `<Link prefetch>` in the header and dashboard keep route changes instant; `nextjs-toploader`
   shows progress for anything that is not prefetched. There is deliberately no `template.tsx`.
 
+## Form controls
+
+There are no native `<select>`, `<input type="date">` or `<datalist>` controls left. Browsers draw those popups
+themselves, so they cannot match the theme (on Windows the option list rendered white-on-white).
+
+- `components/select.tsx`: the one dropdown (header workspace menu, calendar jump, forms, admin). Controlled or
+  uncontrolled, posts through a hidden input when given a `name`, full keyboard support.
+- `components/combobox.tsx`: free text with suggestions (module names).
+- `components/date-picker.tsx`: day, month and year panes in the app palette; posts an ISO `YYYY-MM-DD`.
+- `components/popover.tsx`: the portaled, auto-flipping panel they share, so a modal or table can never clip it.
+- `dayChipStyles` / `pressable` in `components/ui.tsx` keep the day circles and hover/press feedback identical everywhere.
+  Hover styles are attached to the single element they affect, and transitions list their properties instead of `transition-all`.
+
 ## Cookie consent
 
 `CookieConsent` stores the choice in `localStorage` (`daybook-cookie-consent`). Essential storage (session, workspace)

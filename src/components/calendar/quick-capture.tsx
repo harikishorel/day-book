@@ -78,7 +78,7 @@ export function QuickCapture({
             onClick={submit}
             disabled={pending || !text.trim()}
             aria-label="Save note"
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-40"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-[color,background-color,border-color,box-shadow,scale,filter] duration-150 ease-out hover:brightness-110 active:scale-[0.98] disabled:opacity-40"
           >
             {pending ? (
               <span className="size-3 animate-spin rounded-full border-2 border-current border-t-transparent" />

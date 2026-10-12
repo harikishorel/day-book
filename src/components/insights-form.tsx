@@ -2,9 +2,11 @@
 
 import { useActionState, useState } from 'react';
 import { runSummary, type SummaryState } from '@/app/(protected)/insights/actions';
+import { Combobox } from '@/components/combobox';
+import { DatePicker } from '@/components/date-picker';
 import { Markdown } from '@/components/markdown';
 import { SubmitButton } from '@/components/submit-button';
-import { Button, FieldError, FormNotice, inputStyles, labelStyles, textareaStyles } from '@/components/ui';
+import { Button, FieldError, FormNotice, labelStyles, textareaStyles } from '@/components/ui';
 import { NO_ENTRIES_MESSAGE } from '@/lib/messages';
 import { addDays, firstOfMonth, formatNumber, formatShortDate } from '@/lib/utils';
 
@@ -67,30 +69,14 @@ export function InsightsForm({ today, workspaceLabel, isOfficial, moduleSuggesti
             <label htmlFor="start-date" className={labelStyles}>
               From
             </label>
-            <input
-              id="start-date"
-              name="startDate"
-              type="date"
-              required
-              value={startDate}
-              onChange={(event) => setStartDate(event.target.value)}
-              className={inputStyles}
-            />
+            <DatePicker id="start-date" name="startDate" value={startDate} onChange={setStartDate} today={today} />
             <FieldError>{state.fieldErrors?.startDate}</FieldError>
           </div>
           <div>
             <label htmlFor="end-date" className={labelStyles}>
               To
             </label>
-            <input
-              id="end-date"
-              name="endDate"
-              type="date"
-              required
-              value={endDate}
-              onChange={(event) => setEndDate(event.target.value)}
-              className={inputStyles}
-            />
+            <DatePicker id="end-date" name="endDate" value={endDate} onChange={setEndDate} today={today} align="end" />
             <FieldError>{state.fieldErrors?.endDate}</FieldError>
           </div>
         </div>
@@ -100,19 +86,13 @@ export function InsightsForm({ today, workspaceLabel, isOfficial, moduleSuggesti
             <label htmlFor="insight-module" className={labelStyles}>
               Module <span className="font-normal text-muted-foreground">(optional)</span>
             </label>
-            <input
+            <Combobox
               id="insight-module"
               name="moduleName"
-              list="insight-module-options"
               maxLength={100}
               placeholder="All modules"
-              className={inputStyles}
+              suggestions={moduleSuggestions}
             />
-            <datalist id="insight-module-options">
-              {moduleSuggestions.map((name) => (
-                <option key={name} value={name} />
-              ))}
-            </datalist>
           </div>
         )}
 

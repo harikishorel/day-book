@@ -3,11 +3,13 @@
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect, useRef, useState, useTransition } from 'react';
 import { deleteEntry, updateEntry } from '@/app/(protected)/journal/actions';
+import { Combobox } from '@/components/combobox';
+import { DatePicker } from '@/components/date-picker';
 import { EntryChips } from '@/components/entry-chips';
 import { Markdown } from '@/components/markdown';
 import { Modal } from '@/components/modal';
 import { SubmitButton } from '@/components/submit-button';
-import { Button, FieldError, FormNotice, inputStyles, labelStyles, textareaStyles } from '@/components/ui';
+import { Button, FieldError, FormNotice, labelStyles, textareaStyles } from '@/components/ui';
 import type { ActionState } from '@/lib/action-state';
 import type { EntryView } from '@/lib/types';
 import { formatLongDate } from '@/lib/utils';
@@ -137,14 +139,7 @@ function EntryModalBody({
           <label htmlFor="edit-date" className={labelStyles}>
             Date
           </label>
-          <input
-            id="edit-date"
-            name="entryDate"
-            type="date"
-            required
-            defaultValue={entry.entryDate}
-            className={inputStyles}
-          />
+          <DatePicker id="edit-date" name="entryDate" defaultValue={entry.entryDate} />
           <FieldError>{state.fieldErrors?.entryDate}</FieldError>
         </div>
 
@@ -153,20 +148,14 @@ function EntryModalBody({
             <label htmlFor="edit-module" className={labelStyles}>
               Module
             </label>
-            <input
+            <Combobox
               id="edit-module"
               name="moduleName"
-              list="edit-module-options"
               maxLength={100}
               defaultValue={entry.moduleName ?? ''}
               placeholder="Frontend, Backend, DevOps…"
-              className={inputStyles}
+              suggestions={knownModules}
             />
-            <datalist id="edit-module-options">
-              {knownModules.map((name) => (
-                <option key={name} value={name} />
-              ))}
-            </datalist>
             <FieldError>{state.fieldErrors?.moduleName}</FieldError>
           </div>
         )}
