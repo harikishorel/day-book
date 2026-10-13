@@ -1,6 +1,8 @@
 import { THEME_STORAGE_KEY } from '@/lib/constants';
 
 export const CONSENT_STORAGE_KEY = 'daybook-cookie-consent';
+/** Fired on `window` after a choice is saved, so other components (the install banner) can wait for it. */
+export const CONSENT_EVENT = 'reflecthq:consent';
 const CONSENT_VERSION = 1;
 
 export type ConsentChoice = 'all' | 'essential' | 'rejected';
@@ -12,7 +14,7 @@ export type ConsentRecord = {
   essential: true;
   /** Remembering your theme on this device. */
   preferences: boolean;
-  /** Reserved. Daybook collects no analytics today. */
+  /** Reserved. ReflectHQ collects no analytics today. */
   analytics: boolean;
   decidedAt: string;
 };
@@ -45,6 +47,7 @@ export function writeConsent(choice: ConsentChoice): ConsentRecord {
   } catch {
     // Storage can be blocked; the choice then only lasts for this page view.
   }
+  window.dispatchEvent(new Event(CONSENT_EVENT));
   return record;
 }
 

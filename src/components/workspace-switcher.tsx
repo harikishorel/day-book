@@ -48,7 +48,7 @@ export function WorkspaceSwitcher({
         options={options}
         onChange={choose}
         disabled={pending}
-        className="max-w-56"
+        className="max-w-full"
         footer={workspaces.length === 1 ? 'Organizations you are added to will appear here.' : undefined}
       />
       {error && (

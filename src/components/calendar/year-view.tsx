@@ -42,12 +42,21 @@ export function YearView({ date, today, moduleFilter, onPick }: ViewProps) {
   }, [summaries, year, moduleFilter]);
 
   return (
-    <div className={cn(surfaceCard, 'space-y-5 p-4 sm:p-6')} aria-busy={!loaded}>
-      <div className={cn('grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4', !loaded && 'opacity-60')}>
+    <div className={cn(surfaceCard, 'space-y-4 p-2.5 sm:space-y-5 sm:p-6')} aria-busy={!loaded}>
+      <div className={cn('grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4', !loaded && 'opacity-60')}>
         {months.map(({ month, cells }) => {
           const isCurrentMonth = isoFrom(year, month, 1).slice(0, 7) === today.slice(0, 7);
           return (
-            <section key={month} aria-label={MONTH_NAMES[month - 1]} className="rounded-3xl border border-white/[0.06] bg-white/[0.02] p-3">
+            <section key={month} aria-label={MONTH_NAMES[month - 1]} className="relative rounded-3xl border border-white/[0.06] bg-white/[0.02] p-2 sm:p-3">
+              {/* On phones the day numbers are far smaller than a fingertip, so the whole card opens that month.
+                  The title button below is the accessible equivalent, hence this one is hidden from assistive tech. */}
+              <button
+                type="button"
+                tabIndex={-1}
+                aria-hidden="true"
+                onClick={() => onPick(monthOf(date) === month ? date : isoFrom(year, month, 1), 'month')}
+                className="absolute inset-0 z-10 rounded-3xl active:bg-white/[0.04] sm:hidden"
+              />
               <button
                 type="button"
                 onClick={() => onPick(monthOf(date) === month ? date : isoFrom(year, month, 1), 'month')}

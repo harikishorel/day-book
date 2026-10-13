@@ -23,11 +23,11 @@ export function CookieConsent() {
   return (
     <section
       aria-label="Cookie preferences"
-      className="animate-rise fixed inset-x-3 bottom-3 z-[60] rounded-3xl border border-white/10 bg-[#0a0f0d]/70 p-5 shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-2xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[26rem]"
+      className="animate-rise fixed inset-x-3 bottom-[calc(var(--dock-offset)+0.75rem)] z-[60] rounded-3xl border border-white/10 bg-[#0a0f0d]/70 p-5 shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-2xl sm:inset-x-auto sm:bottom-[calc(var(--dock-offset)+1.5rem)] sm:right-6 sm:w-[26rem]"
     >
       <h2 className="text-base font-semibold tracking-tight text-white">Your cookie choices</h2>
       <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
-        Daybook always uses essential storage to keep you signed in and remember your workspace. You decide whether it
+        ReflectHQ always uses essential storage to keep you signed in and remember your workspace. You decide whether it
         also remembers preferences like your theme.
       </p>
       <dl className="mt-3 space-y-1.5 text-xs leading-relaxed text-zinc-400">

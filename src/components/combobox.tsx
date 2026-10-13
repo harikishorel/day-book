@@ -131,7 +131,7 @@ export function Combobox({
             setActive(-1);
             inputRef.current?.focus();
           }}
-          className="absolute right-[9px] top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-zinc-400 transition-colors duration-150 hover:bg-white/10 hover:text-white"
+          className="absolute right-[9px] top-1/2 inline-flex size-8 -translate-y-1/2 sm:size-7 items-center justify-center rounded-full text-zinc-400 transition-colors duration-150 hover:bg-white/10 hover:text-white"
         >
           <ChevronDown className={cn('size-3.5 transition-transform duration-200', showList && 'rotate-180')} />
         </button>
@@ -149,7 +149,7 @@ export function Combobox({
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => pick(item)}
               className={cn(
-                'mx-1.5 flex cursor-pointer items-center rounded-2xl px-3.5 py-2 text-sm text-white',
+                'mx-1.5 flex min-h-11 cursor-pointer items-center rounded-2xl px-3.5 py-2 text-sm text-white sm:min-h-0',
                 index === active ? 'bg-white/[0.1]' : item === text && 'bg-primary/10',
               )}
             >

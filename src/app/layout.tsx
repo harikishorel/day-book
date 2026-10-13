@@ -3,6 +3,7 @@ import { Inter, Literata } from 'next/font/google';
 import NextTopLoader from 'nextjs-toploader';
 import type { ReactNode } from 'react';
 import { CookieConsent } from '@/components/cookie-consent';
+import { InstallPrompt } from '@/components/InstallPrompt';
 import { ThemeProvider } from '@/components/theme-provider';
 import { DEFAULT_THEME, THEMES, THEME_STORAGE_KEY } from '@/lib/constants';
 import './globals.css';
@@ -11,14 +12,31 @@ const sans = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swa
 const serif = Literata({ subsets: ['latin'], variable: '--font-literata', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: { default: 'Daybook', template: '%s | Daybook' },
+  title: { default: 'ReflectHQ', template: '%s | ReflectHQ' },
+  applicationName: 'ReflectHQ',
   description:
     'A private diary and an official work log in one place, with summaries for any date range.',
+  // /manifest.webmanifest is linked automatically from src/app/manifest.ts.
+  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'ReflectHQ' },
+  formatDetection: { telephone: false },
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  // Safari on iOS reads this older name for "launch without browser chrome".
+  other: { 'apple-mobile-web-app-capable': 'yes' },
 };
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  // Draw under the notch and home indicator; the header and bottom bar add safe-area padding.
+  viewportFit: 'cover',
   colorScheme: 'dark',
   themeColor: '#0a0f0d',
 };
@@ -53,6 +71,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <ThemeProvider>{children}</ThemeProvider>
         <CookieConsent />
+        <InstallPrompt />
       </body>
     </html>
   );

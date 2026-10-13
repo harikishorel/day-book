@@ -23,6 +23,19 @@
   --primary: 158 64% 52%; /* #34d399 */
   --primary-foreground: 156 40% 6%;
   --ring: 158 64% 52%;
+
+  /*
+   * How far the bottom of the screen is taken up by system UI and our own bottom bar. Fixed cards (cookie,
+   * install) and page padding add to it, so nothing is ever hidden behind the home indicator or the tab bar.
+   */
+  --dock-offset: env(safe-area-inset-bottom, 0px);
+}
+
+/* The tab bar (see nav-links.tsx) is only shown below the md breakpoint (768px). */
+@media (max-width: 767.98px) {
+  body:has([data-bottom-nav]) {
+    --dock-offset: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 [data-theme='emerald'] {
@@ -83,6 +96,19 @@
     letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Safety net: a stray wide element must never create sideways scrolling. `clip` (unlike `hidden`) keeps sticky working. */
+    overflow-x: clip;
+  }
+
+  /* App-like touch: no grey flash on tap, and no double-tap-to-zoom delay on controls. */
+  a,
+  button,
+  summary,
+  select,
+  [role='button'],
+  [role='option'] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   /* A single ambient wash of the accent colour. Fixed and non-interactive, so it never repaints on scroll. */

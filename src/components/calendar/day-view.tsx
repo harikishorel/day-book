@@ -32,11 +32,14 @@ export function DayView({ date, moduleFilter, timeZone, isOfficial, showAuthors,
 
   return (
     <div className="grid gap-6 lg:grid-cols-[11rem_1fr] lg:gap-8">
-      <aside className={cn(surfaceCard, 'p-5 lg:sticky lg:top-24 lg:self-start')}>
-        <p className="text-6xl font-semibold leading-none tracking-tight text-white tabular-nums">{dayOfMonth(date)}</p>
-        <p className="mt-3 text-lg font-medium text-white">{weekdayLong(date)}</p>
-        <p className="text-zinc-400">{monthYear(date)}</p>
-        <p className="mt-3 text-sm text-zinc-400">{entryCountLabel(entries.length)}</p>
+      {/* A slim banner on phones and tablets; the tall sidebar card from 1024px. */}
+      <aside className={cn(surfaceCard, 'flex items-center gap-4 p-4 lg:sticky lg:top-24 lg:block lg:self-start lg:p-5')}>
+        <p className="text-4xl font-semibold leading-none tracking-tight text-white tabular-nums lg:text-6xl">{dayOfMonth(date)}</p>
+        <div className="min-w-0 lg:contents">
+          <p className="text-base font-medium text-white lg:mt-3 lg:text-lg">{weekdayLong(date)}</p>
+          <p className="text-sm text-zinc-400 lg:text-base">{monthYear(date)}</p>
+        </div>
+        <p className="ml-auto shrink-0 text-sm text-zinc-400 lg:ml-0 lg:mt-3">{entryCountLabel(entries.length)}</p>
       </aside>
 
       <div className="min-w-0 space-y-6">
@@ -56,10 +59,13 @@ export function DayView({ date, moduleFilter, timeZone, isOfficial, showAuthors,
         ) : (
           <ol aria-label="Entries by hour" className="space-y-6">
             {hours.map(([hour, list]) => (
-              <li key={hour} className="grid grid-cols-[3.5rem_1fr] gap-x-4 sm:grid-cols-[4.5rem_1fr]">
-                <p className="pt-1 text-right text-xs font-medium text-zinc-400 tabular-nums">{formatHourLabel(hour)}</p>
-                <div className="relative space-y-3 border-l border-white/10 pl-5">
-                  <GlowDot scope={(list[0] as EntryView).scope} level={3} className="absolute -left-[4px] top-2" />
+              <li key={hour} className="sm:grid sm:grid-cols-[4.5rem_1fr] sm:gap-x-4">
+                {/* Phones: the hour is a small heading above its cards, so the cards get the full width. */}
+                <p className="pb-2 text-xs font-medium text-zinc-400 tabular-nums sm:pb-0 sm:pt-1 sm:text-right">{formatHourLabel(hour)}</p>
+                <div className="relative min-w-0 space-y-3 sm:border-l sm:border-white/10 sm:pl-5">
+                  <span className="absolute -left-[4px] top-2 hidden sm:block">
+                    <GlowDot scope={(list[0] as EntryView).scope} level={3} />
+                  </span>
                   {list.map((entry) => (
                     <EntryCard key={entry.id} entry={entry} timeZone={timeZone} showAuthor={showAuthors} onOpen={onOpen} />
                   ))}

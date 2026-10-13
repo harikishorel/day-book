@@ -1,4 +1,4 @@
-# Daybook
+# ReflectHQ
 
 Multi-tenant daily diary and work journal. Next.js 15 (App Router, Server Actions), TiDB Cloud Serverless
 via Drizzle, Auth.js v5 (Google + email/password), Gemini summaries through the Vercel AI SDK, HSL theming
@@ -80,6 +80,29 @@ state mirrored into the URL with `history.replaceState`, so changing them never 
   appears immediately.
 - `loading.tsx` plus `<Link prefetch>` in the header and dashboard keep route changes instant; `nextjs-toploader`
   shows progress for anything that is not prefetched. There is deliberately no `template.tsx`.
+
+## Installable app (PWA)
+
+- `src/app/manifest.ts` serves `/manifest.webmanifest` (standalone, portrait, `start_url: /dashboard`).
+- `src/app/layout.tsx` sets the viewport (`viewport-fit=cover`, scaling locked) and the Apple web-app tags.
+  Under `viewport-fit=cover` the app draws edge to edge, so the header, tab bar and landing page add `env(safe-area-inset-*)` padding.
+- `src/components/InstallPrompt.tsx` offers installation: the native dialog on Chromium/Android (it keeps the
+  `beforeinstallprompt` event), Share > Add to Home Screen steps on iOS Safari. It waits for the cookie card to be
+  answered, and stays hidden for 14 days after a dismissal. Install needs HTTPS (or `localhost`).
+- `public/sw.js` is a deliberately empty service worker (no caching), so authenticated pages are never stored.
+
+### Brand and icons
+
+`public/favicon.svg` is the single source for the mark. `npm run icons` renders `public/icons/*` from it
+(`icon-*` for "any", `maskable-*` for Android adaptive icons, `apple-touch-icon`, `favicon-32`). The in-app
+`BrandLogo` component draws the same mark but takes its colours from the active theme.
+
+### Responsive layout
+
+- Below 768px the header slims down and navigation moves to a fixed bottom tab bar (`BottomNav` in `nav-links.tsx`).
+  `data-bottom-nav` makes `--dock-offset` (globals.css) grow, which is what cookie/install cards and page padding clear.
+- Buttons, inputs, selects and date pickers are 44px tall below 640px. Modals become bottom sheets there.
+- The week view is a grid (1, 2, 4, then 7 columns) and never scrolls sideways.
 
 ## Form controls
 
