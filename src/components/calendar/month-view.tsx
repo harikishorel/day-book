@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { DayDots, ScopeLegend, type ViewProps } from '@/components/calendar/shared';
 import { dayChipStyles, pressable, surfaceCard } from '@/components/ui';
-import { WEEKDAY_SHORT, effectiveCounts, entryCountLabel, monthGrid, monthKey } from '@/lib/calendar';
+import { WEEKDAY_NARROW, WEEKDAY_SHORT, effectiveCounts, entryCountLabel, monthGrid, monthKey } from '@/lib/calendar';
 import { cn, dayOfMonth, formatLongDate } from '@/lib/utils';
 import { useCalendarStore } from '@/stores/calendar-store';
 
@@ -15,14 +15,18 @@ export function MonthView({ date, today, moduleFilter, onPick }: ViewProps) {
   const cells = useMemo(() => monthGrid(`${month}-01`), [month]);
 
   return (
-    <div className={cn(surfaceCard, 'space-y-4 p-3 sm:p-5')} aria-busy={!loaded}>
-      <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-medium text-zinc-400">
-        {WEEKDAY_SHORT.map((label) => (
-          <span key={label}>{label}</span>
+    <div className={cn(surfaceCard, 'space-y-3 p-2 sm:space-y-4 sm:p-5')} aria-busy={!loaded}>
+      {/* S M T W T F S on phones, Sun Mon Tue ... from 640px. */}
+      <div className="grid grid-cols-7 gap-0.5 text-center text-xs font-medium text-zinc-400 sm:gap-1.5">
+        {WEEKDAY_SHORT.map((label, index) => (
+          <span key={label}>
+            <span aria-hidden="true" className="sm:hidden">{WEEKDAY_NARROW[index]}</span>
+            <span className="sr-only sm:not-sr-only">{label}</span>
+          </span>
         ))}
       </div>
 
-      <div className={cn('grid grid-cols-7 gap-1.5', !loaded && 'opacity-60')}>
+      <div className={cn('grid grid-cols-7 gap-0.5 sm:gap-1.5', !loaded && 'opacity-60')}>
         {cells.map((day) => {
           const summary = summaries[day];
           const { personal, official } = effectiveCounts(summary, moduleFilter);

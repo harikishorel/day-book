@@ -40,16 +40,10 @@ export function EntryEditor({ workspaces, defaultWorkspaceId, defaultDate, modul
   }, [content, mode]);
 
   return (
-    <form ref={formRef} action={formAction} className="mx-auto max-w-3xl space-y-5">
-      <div className="flex flex-wrap items-end gap-4">
-        <div>
-          <label htmlFor="entry-date" className={labelStyles}>
-            Date
-          </label>
-          <DatePicker id="entry-date" name="entryDate" value={date} onChange={setDate} className="sm:w-52" />
-        </div>
-
-        <div className="min-w-48 flex-1 sm:flex-none">
+    <form ref={formRef} action={formAction} className="mx-auto flex max-w-3xl flex-col gap-5">
+      {/* One column on phones. From 640px the Workspace spans the top row and Date + Module sit side by side. */}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="sm:col-span-2">
           <label htmlFor="entry-workspace" className={labelStyles}>
             Workspace
           </label>
@@ -59,7 +53,6 @@ export function EntryEditor({ workspaces, defaultWorkspaceId, defaultDate, modul
             value={workspaceId}
             onChange={setWorkspaceId}
             block
-            className="sm:w-64"
             options={workspaces.map((w) => ({
               value: w.id,
               label: w.kind === 'PERSONAL' ? '👤 Personal Workspace' : `🏢 ${w.label}`,
@@ -67,8 +60,15 @@ export function EntryEditor({ workspaces, defaultWorkspaceId, defaultDate, modul
           />
         </div>
 
+        <div>
+          <label htmlFor="entry-date" className={labelStyles}>
+            Date
+          </label>
+          <DatePicker id="entry-date" name="entryDate" value={date} onChange={setDate} />
+        </div>
+
         {isOfficial && (
-          <div className="min-w-44 flex-1 sm:flex-none">
+          <div>
             <label htmlFor="entry-module" className={labelStyles}>
               Module <span className="font-normal text-muted-foreground">(optional)</span>
             </label>
@@ -78,11 +78,13 @@ export function EntryEditor({ workspaces, defaultWorkspaceId, defaultDate, modul
               maxLength={100}
               placeholder="Frontend, Backend, DevOps…"
               suggestions={moduleSuggestions}
-              className="sm:w-56"
             />
           </div>
         )}
+      </div>
+      <FieldError>{state.fieldErrors?.entryDate ?? state.fieldErrors?.moduleName}</FieldError>
 
+      <div className="flex justify-end">
         <SegmentedControl
           label="Editor mode"
           value={mode}
@@ -91,14 +93,14 @@ export function EntryEditor({ workspaces, defaultWorkspaceId, defaultDate, modul
             { value: 'write', label: 'Write' },
             { value: 'preview', label: 'Preview' },
           ]}
-          className="ml-auto"
+          className="w-full sm:w-auto"
         />
       </div>
-      <FieldError>{state.fieldErrors?.entryDate ?? state.fieldErrors?.moduleName}</FieldError>
 
       {/* The textarea is unmounted in preview mode, so the submitted value lives in a hidden input. */}
       <input type="hidden" name="content" value={content} />
 
+      {/* Tall enough to fill the rest of a tablet screen; the effect above still grows it with long entries. */}
       {mode === 'write' ? (
         <textarea
           ref={textareaRef}
@@ -113,10 +115,10 @@ export function EntryEditor({ workspaces, defaultWorkspaceId, defaultDate, modul
           }}
           placeholder="What happened today? Markdown works: **bold**, lists, `code`, [links](https://example.com)."
           autoFocus
-          className="block w-full resize-none rounded-3xl border border-white/[0.08] bg-white/[0.03] px-5 py-4 font-serif text-lg leading-relaxed text-white shadow-[0_8px_32px_rgba(0,0,0,0.36)] backdrop-blur-2xl placeholder:text-zinc-500 focus:border-primary/50 focus:outline-none focus:ring-4 focus:ring-primary/10"
+          className="block min-h-72 w-full resize-none rounded-3xl border border-white/[0.08] bg-white/[0.03] px-4 py-4 font-serif text-lg leading-relaxed text-white shadow-[0_8px_32px_rgba(0,0,0,0.36)] placeholder:text-zinc-500 focus:border-primary/50 focus:outline-none focus:ring-4 focus:ring-primary/10 sm:min-h-[max(24rem,calc(100dvh-27rem))] sm:px-5"
         />
       ) : (
-        <div className="min-h-80 rounded-3xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.36)] px-5 py-4">
+        <div className="min-h-72 rounded-3xl border border-white/[0.08] bg-white/[0.03] px-4 py-4 shadow-[0_8px_32px_rgba(0,0,0,0.36)] sm:min-h-[max(24rem,calc(100dvh-27rem))] sm:px-5">
           {content.trim() ? (
             <Markdown>{content}</Markdown>
           ) : (
@@ -127,9 +129,11 @@ export function EntryEditor({ workspaces, defaultWorkspaceId, defaultDate, modul
       <FieldError>{state.fieldErrors?.content}</FieldError>
       <FormNotice tone="error">{state.error ?? state.fieldErrors?.workspaceId}</FormNotice>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* On phones the save bar floats above the tab bar, so it stays reachable however long the entry gets. */}
+      <div className="flex items-center justify-between gap-3 max-sm:sticky max-sm:bottom-[calc(var(--dock-offset)+0.75rem)] max-sm:z-30 max-sm:rounded-3xl max-sm:border max-sm:border-white/10 max-sm:bg-popover/90 max-sm:p-3 max-sm:shadow-[0_8px_32px_rgba(0,0,0,0.5)] max-sm:backdrop-blur-2xl">
         <p className="text-sm text-muted-foreground">
-          {formatNumber(content.length)} characters. Press Ctrl or Cmd + Enter to save.
+          {formatNumber(content.length)} characters
+          <span className="hidden sm:inline">. Press Ctrl or Cmd + Enter to save.</span>
         </p>
         <SubmitButton pendingLabel="Saving…">Save entry</SubmitButton>
       </div>

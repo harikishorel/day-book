@@ -210,7 +210,7 @@ function Studio({
               <button
                 type="button"
                 onClick={() => setDate(today)}
-                className={cn('h-8 rounded-full px-3 text-sm font-medium text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40', pressable)}
+                className={cn('h-11 rounded-full px-4 text-sm font-medium text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 sm:h-8 sm:px-3', pressable)}
               >
                 Today
               </button>
@@ -233,7 +233,7 @@ function Studio({
                     aria-pressed={active}
                     onClick={() => setModuleFilter(name)}
                     className={cn(
-                      'rounded-full border px-3 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40',
+                      'inline-flex min-h-11 items-center rounded-full border px-4 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 sm:min-h-0 sm:px-3',
                       pressable,
                       active
                         ? 'border-primary/50 bg-primary/15 text-white'
@@ -298,7 +298,7 @@ function StepButton({ label, direction, onClick }: { label: string; direction: '
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={cn('inline-flex size-8 items-center justify-center rounded-full text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40', pressable)}
+      className={cn('inline-flex size-11 items-center justify-center rounded-full text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 sm:size-8', pressable)}
     >
       <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <path d={direction === 'prev' ? 'M12 5l-5 5 5 5' : 'M8 5l5 5-5 5'} strokeLinecap="round" strokeLinejoin="round" />

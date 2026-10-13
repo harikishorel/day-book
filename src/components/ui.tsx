@@ -24,7 +24,8 @@ export function buttonStyles(variant: ButtonVariant = 'primary', size: ButtonSiz
     'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none',
     pressable,
     'disabled:pointer-events-none disabled:opacity-50',
-    size === 'sm' ? 'h-8 px-4 text-sm' : 'h-10 px-5 text-sm',
+    // 44px tall on phones (touch target), back to the compact sizes from 640px.
+    size === 'sm' ? 'h-11 px-4 text-sm sm:h-8' : 'h-11 px-5 text-sm sm:h-10',
     variant === 'primary' && 'bg-primary text-primary-foreground shadow-lg shadow-primary/20 hover:brightness-110',
     variant === 'outline' && 'border border-white/10 bg-white/[0.05] text-white hover:bg-white/[0.1]',
     variant === 'ghost' && 'text-zinc-300 hover:bg-white/[0.08] hover:text-white',
@@ -33,11 +34,12 @@ export function buttonStyles(variant: ButtonVariant = 'primary', size: ButtonSiz
 }
 
 export const inputStyles =
-  'h-10 w-full rounded-full border border-white/10 bg-white/[0.05] px-4 text-sm text-white placeholder:text-zinc-500 ' +
+  // text-base on phones: iOS zooms the page when a focused field is smaller than 16px.
+  'h-11 w-full rounded-full border border-white/10 bg-white/[0.05] px-4 text-base text-white placeholder:text-zinc-500 sm:h-10 sm:text-sm ' +
   'transition-colors hover:bg-white/[0.07] focus:border-primary/60 focus:bg-white/[0.08] focus:outline-none focus:ring-4 focus:ring-primary/15 disabled:opacity-60';
 
 export const textareaStyles =
-  'w-full rounded-3xl border border-white/10 bg-white/[0.05] px-4 py-3 text-sm text-white placeholder:text-zinc-500 ' +
+  'w-full rounded-3xl border border-white/10 bg-white/[0.05] px-4 py-3 text-base text-white placeholder:text-zinc-500 sm:text-sm ' +
   'transition-colors hover:bg-white/[0.07] focus:border-primary/60 focus:bg-white/[0.08] focus:outline-none focus:ring-4 focus:ring-primary/15 disabled:opacity-60';
 
 export const labelStyles = 'mb-1.5 block text-sm font-medium text-white';
@@ -88,7 +90,7 @@ export function SegmentedControl<T extends string>({
           aria-checked={option.value === value}
           onClick={() => onChange(option.value)}
           className={cn(
-            'relative z-10 h-8 rounded-full px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40',
+            'relative z-10 h-11 rounded-full px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 sm:h-8',
             pressable,
             option.value === value ? 'text-white' : 'text-zinc-400 hover:text-white',
           )}
@@ -180,7 +182,7 @@ export function dayChipStyles({
     'inline-flex shrink-0 items-center justify-center rounded-full font-medium tabular-nums',
     size === 'sm' && 'size-6 text-[11px]',
     size === 'md' && 'size-8 text-sm',
-    size === 'lg' && 'size-9 text-sm',
+    size === 'lg' && 'size-10 text-sm sm:size-9', // 7 x 40px + padding is the widest the picker can be on a 320px phone
     isSelected
       ? 'bg-primary font-semibold text-primary-foreground shadow-[0_0_16px_-2px_hsl(var(--primary)/0.55)]'
       : isToday

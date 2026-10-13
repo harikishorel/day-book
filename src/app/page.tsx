@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { signInWithGoogle } from '@/app/actions/auth';
+import { BrandLogo } from '@/components/BrandLogo';
 import { CredentialsForm } from '@/components/credentials-form';
 import { DayPreview } from '@/components/day-preview';
 import { SubmitButton } from '@/components/submit-button';
@@ -14,9 +15,13 @@ export default async function LandingPage({
   const [user, params] = await Promise.all([getSessionUser(), searchParams]);
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-8">
-      <header className="flex items-center justify-between py-6">
-        <span className="text-xl font-semibold tracking-tight">Daybook</span>
+    <div
+      className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-8"
+      // The installed app draws under the notch and home indicator, so keep content clear of both.
+      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+    >
+      <header className="flex items-center justify-between pb-6" style={{ paddingTop: 'max(1.5rem, calc(env(safe-area-inset-top, 0px) + 0.75rem))' }}>
+        <BrandLogo markClassName="size-9" wordmarkClassName="text-xl" />
         {user && (
           <Link href="/dashboard" prefetch={true} className={buttonStyles('outline', 'sm')}>
             Open dashboard
@@ -30,8 +35,8 @@ export default async function LandingPage({
             Write the day down. Ask it questions later.
           </h1>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            Daybook keeps a private diary and an official work log in separate workspaces. When someone
-            asks what you shipped this month, you ask Daybook.
+            ReflectHQ keeps a private diary and an official work log in separate workspaces. When someone
+            asks what you shipped this month, you ask ReflectHQ.
           </p>
 
           {params.error && (

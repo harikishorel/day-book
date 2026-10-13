@@ -21,7 +21,7 @@ import { addDays, cn, firstOfMonth, formatLongDate, isValidISODate } from '@/lib
 
 type Mode = 'days' | 'months' | 'years';
 
-const SIZE = { sm: 'h-9 px-4', md: 'h-10 px-4' } as const;
+const SIZE = { sm: 'h-11 px-4 sm:h-9', md: 'h-11 px-4 sm:h-10' } as const;
 
 const formatMedium = (iso: string) => `${MONTH_SHORT[monthOf(iso) - 1]} ${dayOf(iso)}, ${yearOf(iso)}`;
 
@@ -31,13 +31,13 @@ function localToday(): string {
 }
 
 const navButton =
-  'inline-flex size-8 items-center justify-center rounded-full text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 disabled:opacity-30';
+  'inline-flex size-11 items-center justify-center rounded-full text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 disabled:opacity-30 sm:size-8';
 const footerButton =
-  'rounded-full px-3 py-1.5 text-xs font-medium text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 disabled:opacity-30';
+  'min-h-11 rounded-full px-4 py-1.5 text-sm font-medium text-zinc-300 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 disabled:opacity-30 sm:min-h-0 sm:px-3 sm:text-xs';
 
 function pickStyles(selected: boolean, current: boolean) {
   return cn(
-    'h-10 rounded-full text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40',
+    'h-11 rounded-full text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 sm:h-10',
     pressable,
     selected
       ? 'bg-primary text-primary-foreground hover:brightness-110'
@@ -220,7 +220,7 @@ export function DatePicker({
                 <button
                   type="button"
                   onClick={() => setMode('months')}
-                  className={cn('inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-white hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40', pressable)}
+                  className={cn('inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold sm:h-8 text-white hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40', pressable)}
                 >
                   {MONTH_NAMES[monthOf(cursor) - 1]} {yearOf(cursor)}
                   <ChevronDown className="size-3 text-zinc-400" />
@@ -284,7 +284,7 @@ export function DatePicker({
                 <button
                   type="button"
                   onClick={() => setMode('years')}
-                  className={cn('inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-white hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40', pressable)}
+                  className={cn('inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold sm:h-8 text-white hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40', pressable)}
                 >
                   {yearOf(cursor)}
                   <ChevronDown className="size-3 text-zinc-400" />

@@ -12,12 +12,12 @@ import { useCalendarStore } from '@/stores/calendar-store';
 
 const NONE: EntryView[] = [];
 
-/** Seven day columns. Scrolls sideways on small screens, fills the row from lg up. */
+/** The seven days as cards: stacked on phones, 2 / 4 columns on tablets, a single row of 7 from 1024px. Never scrolls sideways. */
 export function WeekView({ date, today, moduleFilter, timeZone, isOfficial, showAuthors, onPick, onOpen }: ViewProps) {
   const days = useMemo(() => weekDays(date), [date]);
 
   return (
-    <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0 lg:pb-0">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7">
       {days.map((day) => (
         <WeekColumn
           key={day}
@@ -65,7 +65,7 @@ function WeekColumn({
       aria-label={`${weekdayShort(day)} ${dayOfMonth(day)}`}
       className={cn(
         surfaceCard,
-        'flex w-[78vw] max-w-72 shrink-0 snap-start flex-col gap-3 p-3 lg:w-auto lg:max-w-none lg:min-w-0',
+        'flex min-w-0 flex-col gap-3 p-3',
         isSelected && 'border-white/25',
       )}
     >

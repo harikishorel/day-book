@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 export type SelectOption = { value: string; label: string; hint?: string; disabled?: boolean };
 
 // Every size keeps 16px of side padding so the chevron sits the same distance from the edge everywhere.
-const SIZE = { xs: 'h-8 px-4', sm: 'h-9 px-4', md: 'h-10 px-4' } as const;
+const SIZE = { xs: 'h-11 px-4 sm:h-8', sm: 'h-11 px-4 sm:h-9', md: 'h-11 px-4 sm:h-10' } as const;
 
 /**
  * The single dropdown used everywhere (header workspace switcher, calendar jump, forms, admin).
@@ -215,7 +215,7 @@ export function Select({
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => !option.disabled && commit(option.value)}
                 className={cn(
-                  'mx-1.5 flex cursor-pointer items-center justify-between gap-3 rounded-2xl px-3.5 py-2 text-sm text-white',
+                  'mx-1.5 flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-2xl px-3.5 py-2 text-sm text-white sm:min-h-0',
                   index === active ? 'bg-white/[0.1]' : isSelected && 'bg-primary/10',
                   option.disabled && 'cursor-not-allowed opacity-40',
                 )}

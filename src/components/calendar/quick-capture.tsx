@@ -69,7 +69,7 @@ export function QuickCapture({
           placeholder={compact ? 'Add a note…' : 'Capture something for this day…  Ctrl or Cmd + Enter to save'}
           className={cn(
             'min-w-0 flex-1 resize-none bg-transparent text-white placeholder:text-zinc-500 focus:outline-none',
-            compact ? 'py-1.5 text-sm' : 'py-2 text-base',
+            compact ? 'py-2 text-base sm:py-1.5 sm:text-sm' : 'py-2 text-base',
           )}
         />
         {compact ? (
@@ -78,7 +78,7 @@ export function QuickCapture({
             onClick={submit}
             disabled={pending || !text.trim()}
             aria-label="Save note"
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-[color,background-color,border-color,box-shadow,scale,filter] duration-150 ease-out hover:brightness-110 active:scale-[0.98] disabled:opacity-40"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground sm:size-8 transition-[color,background-color,border-color,box-shadow,scale,filter] duration-150 ease-out hover:brightness-110 active:scale-[0.98] disabled:opacity-40"
           >
             {pending ? (
               <span className="size-3 animate-spin rounded-full border-2 border-current border-t-transparent" />
